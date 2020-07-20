@@ -24,18 +24,33 @@ Watch the progress bars get to 100%. Specializations will take several minutes. 
 
 # Dice display codes
 Ability: [AB]
+
 Advantage: [AD]
+
 Boost: [BO]
+
 Challenge: [CH]
+
 Dark: [DA]
+
 Despair: [DA]
+
 Difficulty: [DI]
+
 Forcepoint: [FP]
+
 Failure: [FA]
+
 Force: [FO]
+
 Light: [LI]
+
 Proficiency: [PR]
+
 Setback: [SE]
+
 Success: [SU]
+
 Threat: [TH]
+
 Triumph: [TR]
