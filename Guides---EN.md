@@ -22,4 +22,20 @@ Check what you want to import - I check everything. Then click **Start Import**.
 
 Watch the progress bars get to 100%. Specializations will take several minutes. Then check your **Compendiums** tab to see the data imported.
 
-
+# Dice display codes
+Ability: [AB]
+Advantage: [AD]
+Boost: [BO]
+Challenge: [CH]
+Dark: [DA]
+Despair: [DA]
+Difficulty: [DI]
+Forcepoint: [FP]
+Failure: [FA]
+Force: [FO]
+Light: [LI]
+Proficiency: [PR]
+Setback: [SE]
+Success: [SU]
+Threat: [TH]
+Triumph: [TR]
