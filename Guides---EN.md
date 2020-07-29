@@ -10,7 +10,7 @@
 
 # Importing from Oggdude's character builder
 
-Upload your dataset from Oggdude's to: **foundrydata/Data**. Make sure it is a zip file, the kind you get when you export your data. 
+Upload your dataset from Oggdude's to: **/Data**. Make sure it is a zip file, the kind you get when you export your data. 
 
 Click Game Settings in the upper right (looks like 3 gears) and select **Configure Settings**. Click the **System Settings** tab. 
 
