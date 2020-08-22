@@ -33,7 +33,7 @@ Challenge: [CH]
 
 Dark: [DA]
 
-Despair: [DA]
+Despair: [DE]
 
 Difficulty: [DI]
 
