@@ -1,5 +1,3 @@
-# How to import an OggDude dataset.
-
 1. First thing you need is an OggDude dataset.  
     a. If you are using version 0.5, you will need to either find one or export your dataset from OggDude.  You can not export the default dataset within the character creator it seems it already has to be a custom dataset to export.  You also can not zip up the data folder and use that in version 0.5.  
    
