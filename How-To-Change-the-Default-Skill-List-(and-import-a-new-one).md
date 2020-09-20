@@ -60,7 +60,8 @@ The `max` property should always be defined with the value, this is the max valu
       "type": "General",
       "max": 6,
       "label": "Power Walking", 
-      "abrev": "PW"
+      "abrev": "PW",
+      "custom": true
     },
     "HopOnOneFoot": {
       "rank": 0,
@@ -70,7 +71,8 @@ The `max` property should always be defined with the value, this is the max valu
       "type": "Combat",
       "max": 6,
       "label": "Hop On One Foot", 
-      "abrev": "HOOF"
+      "abrev": "HOOF",
+      "custom": true
     },
     ...
   }
