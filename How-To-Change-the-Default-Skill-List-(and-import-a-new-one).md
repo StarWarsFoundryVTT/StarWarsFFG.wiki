@@ -33,7 +33,7 @@ The `characteristic` property is the primary characteristic this skill uses, ava
 * Willpower
 * Presence
 
-The `type` property defines where to place the skill.  Current the options are:
+The `type` property defines where to place the skill.  You can enter any types here, but common ones are:
 * General
 * Combat
 * Knowledge
