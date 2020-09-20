@@ -48,6 +48,8 @@ The `careerskill` property should always be defined with the value `false`
 
 The `max` property should always be defined with the value, this is the max value players can increase the skill to.  It is recommended that the value following the rules should be `6` (NOTE GMs always have the ability to increase the value above this max);=
 
+The `custom` property should always be `true`
+
 ```
 {
   "id": "my new skill set",
