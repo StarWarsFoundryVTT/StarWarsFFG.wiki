@@ -1,3 +1,5 @@
+NOTE: This option is ONLY available in v1.0+.
+
 1. First thing you need is the SW Adversaries data
   a. Go to [https://github.com/stoogoff/sw-adversaries](https://github.com/stoogoff/sw-adversaries)
   b. Select Code -> and then Download zip, this will download the entire SW Adversaries repository.
