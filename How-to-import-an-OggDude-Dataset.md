@@ -1,6 +1,6 @@
 1. First thing you need is an OggDude dataset.  If you are using version 1.0 or higher, you can import the zipped data folder, one key thing to make sure is you zip the entire folder not all the files in the folder, there has to be one folder at the root of the zip file.
 
-2. You will need to upload the dataset zip file to the server. After launching the importer you can select a file from your local client using the file selector.
+2. After launching the importer you can select the zip file from your local client using the file selector.
 
 2. Once you have a dataset, you can now import by launching your world going to `Game Settings` and clicking `Configure Settings`.  This will launch the `Configure Game Settings` window.  Click the `System Settings` tab at the top.  Then click on the `OggDude Dataset Importer` to launch the importer.
 
