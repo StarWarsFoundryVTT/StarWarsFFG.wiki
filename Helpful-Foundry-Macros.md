@@ -92,3 +92,53 @@ dicePool.upgrade(2);
 
 game.ffg.DiceHelpers.displayRollDialog(actorSheet, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${skill.label}`, skill.label, item);
 ```
+
+* A modified version of the above macro that uses names instead of id's and does not create permanent changes to items when adjusting damage because of talents.
+```
+// Set config values
+const actor_name = "<Actor_Name_Here>"; // Must exactly match actor name
+const item_name = "<Item_Name_Here>"; // Must exactly match item name
+const skill_to_use = "Ranged: Heavy";
+const display_name = "Light Repeating Blaster"; // Can be anything
+const aims = 2; 
+
+// Acquire actor
+const actor = game.actors.getName(actor_name);
+const actorSheet = actor.sheet.getData();
+
+// Acquire a copy of the item to allow temporary changes
+let item = actor.data.items.find(n => n.name === item_name);
+item = JSON.parse(JSON.stringify(item));
+
+// Acquire skill and characteristic
+const skill = actor.data.data.skills[skill_to_use];
+const characteristic = actor.data.data.characteristics[skill.characteristic];
+
+// Construct dice pool
+const dicePool = new DicePoolFFG({
+  ability: Math.max(characteristic.value, skill.rank),
+  boost: skill.boost+aims,
+  setback: skill.setback,
+  force: skill.force,
+  difficulty: 2, // default to average difficulty
+});
+
+// Use skill and characteristic to create dice pool
+dicePool.upgrade(Math.min(characteristic.value, skill.rank));
+
+// Check for talents that modify the roll or result
+const talents = actorSheet.data.talentList;
+talents.forEach((talent) => {
+   if (talent.name === "True Aim") {
+       // Upgrade once for every rank in true aim
+      dicePool.upgrade(talent.rank);
+   }
+   if (talent.name === "Deadly Accuracy") {
+       // Add damage from deadly accuracy due to ranged: heavy ranks
+       item.data.damage.adjusted += actor.data.data.skills["Ranged: Heavy"].rank;
+   }
+});
+
+// Display roll dialogue using given attack_name and item
+game.ffg.DiceHelpers.displayRollDialog(actorSheet, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${display_name}`, display_name, item);
+```
