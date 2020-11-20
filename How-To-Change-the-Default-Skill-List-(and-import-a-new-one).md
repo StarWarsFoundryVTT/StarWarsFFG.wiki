@@ -78,5 +78,5 @@ The `custom` property should always be `true`
     },
     ...
   }
-
+}
 ```
