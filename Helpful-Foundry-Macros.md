@@ -61,6 +61,7 @@ let d = new Dialog({
   default: "two",
   close: () => console.log("This always is logged no matter which option is chosen")
 });
+d.render(true);
 ```
 
 * RollItem code, but with some tweaks to automatically apply a boost die for aiming, a couple of ability upgrades for True Aim ranks, and a damage bonus for his Deadly Accuracy talent (which increases damage based on Ranged: Heavy ranks)  (NOTE: It's worth noting though that the ability upgrades and the +1 boost are not dynamic in any way unlike the damage modifier, so there is a need to update the macro whenever ranks change (or to remove the aiming boost bonus which is situational)
