@@ -64,3 +64,7 @@ You can import all of the NPCs listed on [Star Wars Adversaries](http://swa.stoo
 1. Select `SW Adversaries Importer`
 1. Select the ZIP you downloaded in step 2
 1. Click "Start Import"
+
+**NOTE**
+
+Because this adversaries data is not set up to use OggDude data, the adversaries imported will not have any items from those compendiums, so if there is a typo in the adversaries data, it will show up.
