@@ -7,4 +7,14 @@
 # Playlist Importer
 [Playlist Importer](https://foundryvtt.com/packages/playlist_import/) is a wonderful module which permits you to import massive quantities of audio and creates playlists. A must-have for anyone with an existing audio collection, it's really only needed once.
 
+# Dice So Nice!
+[Dice So Nice!](https://foundryvtt.com/packages/dice-so-nice/) provides a 3d simulation when dice are rolled.
 
+# Permission Viewer
+[Permission Viewer](https://foundryvtt.com/packages/permission_viewer/) allows you to, at a glance, know which entities are visible to whom.
+
+# Pings
+[Pings](https://foundryvtt.com/packages/pings/) permits ...pinging. Surprising this isn't in the base system, but this module fills that hole.
+
+# PDFoundry
+[PDFoundry](https://foundryvtt.com/packages/pdfoundry/) allows viewing PDFs in various areas.
