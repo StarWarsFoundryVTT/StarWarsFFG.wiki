@@ -40,7 +40,7 @@ To import the vast majority of item data, you can use the OggDude dataset import
 3. Select `System Settings`
 4. Click `OggDude Dataset Importer`
 5. ZIP up the `Data` folder of your OggDude Character Generator (picture below)
-6. Select your file using the "Choose File" file picker
+6. Select your zipped *data* file using the "Choose File" file picker
 7. Click `Load File`
 8. Select the types of things you'd like to import
 9. Click `Start Import`
