@@ -5,6 +5,7 @@
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
+Once you've created the critical injury items, you can create a rollable table using this Macro.
 ```javascript
 let critdamagevalues = game.items.filter(item => item.data.type === "criticalinjury");
 
