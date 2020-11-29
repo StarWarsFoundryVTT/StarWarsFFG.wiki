@@ -12,3 +12,5 @@
 * New pages
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki>Home
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started>Getting started
+    * Helpful resources
+        * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros>Macros
