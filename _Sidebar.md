@@ -16,6 +16,6 @@
         * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Misc-Helpful-stuff>Misc
         * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros>Macros
         * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-Modules>Modules
-    * Frequently Asked Questions
+    * [Frequently Asked Questions](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ)
     * New feature walkthrough
         * [v1.2](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new-features-v1.2)
