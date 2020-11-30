@@ -143,3 +143,105 @@ talents.forEach((talent) => {
 // Display roll dialogue using given attack_name and item
 game.ffg.DiceHelpers.displayRollDialog(actorSheet, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${display_name}`, display_name, item);
 ```
+* An advanced macro for playing audio upon clicking "Roll" in a roll dialog. Can be used to add sound effects to dice rolls. Extends the previous macro that uses names over id's and avoids unintended modifications to the item.
+```
+// Custom roll dialog that allows for audio
+async function displayRollDialogWithAudio(data, dicePool, description, skillName, item, audio) {
+    const id = randomID();
+    
+    const dicesymbols = {
+      advantage: "<span class='dietype starwars advantage'>a</span>",
+      success: "<span class='dietype starwars failure'>f</span>",
+      threat: "<span class='dietype starwars success'>s</span>",
+      failure: "<span class='dietype starwars threat'>t</span>",
+    };
+    
+    const content = await renderTemplate("systems/starwarsffg/templates/roll-options.html", {
+      dicePool,
+      id,
+      dicesymbols
+    });
+
+    new Dialog(
+      {
+        title: description || game.i18n.localize("SWFFG.RollingDefaultTitle"),
+        content,
+        buttons: {
+          one: {
+            icon: '<i class="fas fa-check"></i>',
+            label: game.i18n.localize("SWFFG.ButtonRoll"),
+            callback: () => {
+              const container = document.getElementById(id);
+              const finalPool = DicePoolFFG.fromContainer(container);
+
+              const roll = new game.ffg.RollFFG(finalPool.renderDiceExpression(), item, finalPool);
+              roll.toMessage({
+                user: game.user._id,
+                speaker: data,
+                flavor: `${game.i18n.localize("SWFFG.Rolling")} ${skillName}...`,
+              });
+              AudioHelper.play(audio)
+            },
+          },
+          two: {
+            icon: '<i class="fas fa-times"></i>',
+            label: game.i18n.localize("SWFFG.Cancel"),
+          },
+        },
+      },
+      {
+        classes: ["dialog", "starwarsffg"],
+      }
+    ).render(true);
+}
+
+// Set config values
+const actor_name = "<Actor_Name_Here>"; // Must exactly match actor name
+const item_name = "<Item_Name_Here>"; // Must exactly match item name
+const skill_to_use = "Ranged: Heavy";
+const display_name = "Light Repeating Blaster"; // Can be anything
+const aims = 2; 
+
+// src must denote the filepath from foundrydata/data, volume is a value between 0 and 1, autoplay is true/false, loop is true/false
+const audio = {src: "audio/Sound%20Effects/Melee/knife_tr_secondary_impact_flesh.mp3", volume: 0.4, autoplay: true, loop: false}
+
+// Acquire actor
+const actor = game.actors.getName(actor_name);
+const actorSheet = actor.sheet.getData();
+
+// Create copy of item so that changes are only temporary
+const item = JSON.parse(JSON.stringify(actor.data.items.find(n => n.name === item_name)));
+
+// Acquire skill and characteristic
+const skill = actor.data.data.skills[skill_to_use];
+const characteristic = actor.data.data.characteristics[skill.characteristic];
+
+// Construct dice pool
+const dicePool = new DicePoolFFG({
+  ability: Math.max(characteristic.value, skill.rank),
+  boost: skill.boost,
+  setback: skill.setback,
+  force: skill.force,
+  advantage: 0, // default to zero automatic advantages
+  difficulty: 2, // default to average difficulty
+});
+
+// Use skill and characteristic to create initial pool
+dicePool.upgrade(Math.min(characteristic.value, skill.rank));
+
+// Check for talents that modify the roll or result
+const talents = actorSheet.data.talentList;
+talents.forEach((talent) => {
+   if (talent.name === "True Aim") {
+       // Upgrade once for every rank in true aim
+      dicePool.upgrade(talent.rank);
+   }
+   if (talent.name === "Deadly Accuracy") {
+       // Add damage from deadly accuracy due to ranged: heavy ranks
+       item.data.damage.adjusted += actor.data.data.skills["Ranged: Heavy"].rank;
+   }
+});
+
+// Display roll dialogue using given attack_name and item
+displayRollDialogWithAudio(actorSheet, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${display_name}`, display_name, item, audio);
+```
