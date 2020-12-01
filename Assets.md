@@ -1,0 +1,34 @@
+##### Table of Contents
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets#maps>Maps
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets#patreons>Patreons
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets#tokens>Tokens
+
+# Artwork
+## Maps
+* [DungeonDraft](https://dungeondraft.net/) permits easy map creation and has integrations with Foundry, for which users have reported success with the following asset packs:
+    * [Star Wars Asset Pack I](https://cartographyassets.com/assets/star-wars-asset-pack-i/)
+    * [GF Valuables](https://cartographyassets.com/assets/gf-valuables/)
+    * [GF Cyberpunk City Streets](https://cartographyassets.com/assets/gf-cyberpunk-city-streets/)
+    * [Sci-Fi and Modern assets](https://cartographyassets.com/assets/sci-fi-and-modern-assets-free-version/)
+    * [Tree House: Summer + Autumn](https://cartographyassets.com/assets/tree-house-summerautumn/)
+    * [Benthic Botany](https://cartographyassets.com/assets/benthic-botany/)
+    * [Gogots' Maps](https://cartographyassets.com/?s=gogots+maps&dgwt-wcas-search-submit=&post_type=product&dgwt_wcas=1)
+    * [City Terrain](https://cartographyassets.com/assets/city-terrain/)
+    * [Antediluvian Architecture](https://cartographyassets.com/assets/antediluvian-architecture/)
+    * [Naughty By Nature](https://cartographyassets.com/assets/naughty-by-nature/)
+    * [Lost Lands Castle Assets](https://cartographyassets.com/assets/lost-lands-castle-assets/)
+    * [Geordi’s Full Cliff Package](https://cartographyassets.com/assets/geordis-full-cliff-package/)
+    * [Caves&Spiders](https://cartographyassets.com/assets/cavesspiders/)
+    * [Shadow Pattern](https://cartographyassets.com/assets/shadow-pattern/)
+    * [Cannyjack’s Cyberspace Assets](https://cartographyassets.com/assets/cannyjacks-cyberspace-assets/)
+    * [Debris Pack](https://cartographyassets.com/assets/debris-pack/)
+    * [TygerPortals 2.0](https://cartographyassets.com/assets/tygerportals/)
+    * [TygerModernBasics 1.5](https://cartographyassets.com/assets/tygermodernbase/)
+    * [TygerAquatics 2.0](https://cartographyassets.com/assets/tygeraquatics/)
+* [Dungeon Painter Studio](https://store.steampowered.com/app/592260/Dungeon_Painter_Studio/) has a number of free assets and is fairly easy to use
+## Patreons
+* [Miska's Maps](https://www.patreon.com/miskasmaps/posts)
+* [Heroic Maps](https://www.patreon.com/heroicmaps)
+## Tokens
+* [Space Opera](https://immortalnights.com/product/space-opera-do-not-add-to-the-shopping-cart/)
+* [Max XIII](https://drive.google.com/drive/folders/1AJypYYsqLh4j16h6a0UwH9te3Btu1goT)
