@@ -37,6 +37,9 @@
 * [Gimmie Pig's Map Emporium](https://www.patreon.com/GimmiePig)
 * [g0dxmode](https://www.patreon.com/g0dxmode)
 * [Morvold Press](https://www.patreon.com/morvoldpress)
+* [Scribbles in Space](https://www.patreon.com/scribblesinspace)
+* [Many Maps](https://www.patreon.com/manymaps)
+* [Mark Drummond J](https://www.patreon.com/markdrummondj)
 ## Tokens
 * [Space Opera](https://immortalnights.com/product/space-opera-do-not-add-to-the-shopping-cart/)
 * [Max XIII](https://drive.google.com/drive/folders/1AJypYYsqLh4j16h6a0UwH9te3Btu1goT)
