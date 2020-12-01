@@ -5,6 +5,7 @@
 
 # Artwork
 ## Maps
+* [Reddit - Star Wars Maps](https://www.reddit.com/r/Star_Wars_Maps/)
 * [DungeonDraft](https://dungeondraft.net/) permits easy map creation and has integrations with Foundry, for which users have reported success with the following asset packs:
     * [Star Wars Asset Pack I](https://cartographyassets.com/assets/star-wars-asset-pack-i/)
     * [GF Valuables](https://cartographyassets.com/assets/gf-valuables/)
@@ -29,6 +30,13 @@
 ## Patreons
 * [Miska's Maps](https://www.patreon.com/miskasmaps/posts)
 * [Heroic Maps](https://www.patreon.com/heroicmaps)
+* [Galaxy Compass](https://www.patreon.com/galaxycompass)
+* [CyberMaps](https://www.patreon.com/cybermaps)
+* [Tom Cartos](https://www.patreon.com/tomcartos)
+* [Eightfold Paper](https://www.patreon.com/EightfoldPaper)
+* [Gimmie Pig's Map Emporium](https://www.patreon.com/GimmiePig)
+* [g0dxmode](https://www.patreon.com/g0dxmode)
+* [Morvold Press](https://www.patreon.com/morvoldpress)
 ## Tokens
 * [Space Opera](https://immortalnights.com/product/space-opera-do-not-add-to-the-shopping-cart/)
 * [Max XIII](https://drive.google.com/drive/folders/1AJypYYsqLh4j16h6a0UwH9te3Btu1goT)
