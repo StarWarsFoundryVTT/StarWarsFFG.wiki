@@ -13,6 +13,7 @@
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki>Home
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started>Getting started
     * Helpful resources
+        * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets>Assets & Artwork
         * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Misc-Helpful-stuff>Misc
         * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros>Macros
         * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-Modules>Modules
