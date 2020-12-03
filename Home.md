@@ -2,19 +2,4 @@ Welcome to the **StarWarsFFG** wiki!
 
 This is an implementation of the [Fantasy Flight Games Star Wars](https://www.fantasyflightgames.com/en/starwarsrpg/) roleplaying system for [Foundry Virtual Tabletop](https://foundryvtt.com/).
 
-## Installing Star Wars FFG game system
-
-1. Open Foundry VTT
-2. Go to the "Game Systems" Tab
-3. Click the "Install System" button
-4. Copy the Following link into the "Manifest URL" section:
-   https://raw.githubusercontent.com/StarWarsFoundryVTT/StarWarsFFG/master/system.json
-5. Click Install, after a few seconds the system should be installed.
-
-## Contributing
-
-Please see [CONTRIBUTING.md](https://github.com/StarWarsFoundryVTT/StarWarsFFG/blob/dev/CONTRIBUTING.md).
-
-## To-do
-
-See our current production goals and progress [here](https://github.com/StarWarsFoundryVTT/StarWarsFFG/projects/1).
+Please choose a page from the sidebar or [click here to view our Getting Started](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started) page.
