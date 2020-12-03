@@ -1,3 +1,6 @@
+# Dice So Nice!
+[Dice So Nice!](https://foundryvtt.com/packages/dice-so-nice/) provides a 3d simulation when dice are rolled.
+
 # Combat Utility Belt
 [Combat Utility Belt](https://foundryvtt.com/packages/combat-utility-belt/) allows you to add custom token status effects and is highly recommended. You can additionally remove the default status effects.
 
@@ -6,9 +9,6 @@
 
 # Playlist Importer
 [Playlist Importer](https://foundryvtt.com/packages/playlist_import/) is a wonderful module which permits you to import massive quantities of audio and creates playlists. A must-have for anyone with an existing audio collection, it's really only needed once.
-
-# Dice So Nice!
-[Dice So Nice!](https://foundryvtt.com/packages/dice-so-nice/) provides a 3d simulation when dice are rolled.
 
 # Permission Viewer
 [Permission Viewer](https://foundryvtt.com/packages/permission_viewer/) allows you to, at a glance, know which entities are visible to whom.
