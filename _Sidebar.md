@@ -1,10 +1,9 @@
-* Navigation
-    * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started>Getting started
-    * Helpful resources
-        * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets>Assets & Artwork
-        * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Misc-Helpful-stuff>Misc
-        * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros>Macros
-        * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-Modules>Modules
-    * [Frequently Asked Questions](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ)
-    * New feature walkthrough
-        * [v1.2](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new-features-v1.2)
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started>Getting started
+* Helpful resources
+    * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets>Assets & Artwork
+    * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Misc-Helpful-stuff>Misc
+    * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros>Macros
+    * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-Modules>Modules
+* [Frequently Asked Questions](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ)
+* New feature walkthrough
+    * [v1.2](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new-features-v1.2)
