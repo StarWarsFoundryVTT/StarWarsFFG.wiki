@@ -4,7 +4,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#creating-a-world>Creating a world
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#importing-oggdude-data>Importing OggDude data
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#importing-star-wars-adversaries-data>Import Star Wars Adversaries data
-
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started/_edit#what-next>What next?
 
 # Running Foundry
 This implementation of Star Wars FFG is intended to be used with [Foundry Virtual Tabletop](https://foundryvtt.com/).  You have two major options for how to run it (both of which require purchasing Foundry):
@@ -68,3 +68,9 @@ You can import all of the NPCs listed on [Star Wars Adversaries](http://swa.stoo
 **NOTE**
 
 Because this adversaries data is not set up to use OggDude data, the adversaries imported will not have any items from those compendiums, so if there is a typo in the adversaries data, it will show up.
+
+## What next?
+Now that you've got gear, skills, NPCs, etc, you might be wondering what you should do next. Recommended next steps:
+1. Create injuries
+1. Create custom items
+1. Begin collecting [assets and artwork](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets)
