@@ -4,7 +4,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#creating-a-world>Creating a world
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#importing-oggdude-data>Importing OggDude data
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#importing-star-wars-adversaries-data>Import Star Wars Adversaries data
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started/_edit#what-next>What next?
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#what-next>What next?
 
 # Running Foundry
 This implementation of Star Wars FFG is intended to be used with [Foundry Virtual Tabletop](https://foundryvtt.com/).  You have two major options for how to run it (both of which require purchasing Foundry):
