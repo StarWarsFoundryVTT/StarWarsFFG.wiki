@@ -18,3 +18,6 @@
 
 # PDFoundry
 [PDFoundry](https://foundryvtt.com/packages/pdfoundry/) allows viewing PDFs in various areas.
+
+# Parallaxia
+[Parallaxia](https://foundryvtt.com/packages/parallaxia/) allows [amazing visuals](https://gitlab.com/reichler/parallaxia/-/raw/master/doc/dragonflight.webm) if you have the time to make it so.
