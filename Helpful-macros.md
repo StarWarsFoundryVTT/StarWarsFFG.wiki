@@ -1,7 +1,7 @@
 ##### Table of Contents
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#create-critical-injuries-tables>Create critical injuries table
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#create-critical-hits-table>Create critical hits table
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#foundry-knowledge-base>roll-critical-injuries-from-a-table
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#roll-critical-injuries-from-a-table>roll-critical-injuries-from-a-table
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
