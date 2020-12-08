@@ -2,6 +2,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#create-critical-injuries-tables>Create critical injuries table
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#create-critical-hits-table>Create critical hits table
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#roll-critical-injuries-from-a-table>roll-critical-injuries-from-a-table
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#generate-random-number-of-credits-for-players>Generate credit amount for players
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
@@ -84,3 +85,57 @@ And the result should look like this:
 The resulting injury can be dragged onto the character sheet to apply it:
 
 ![](https://i.imgur.com/dj9Rnsz.png)
+
+# Generate random number of credits for players
+
+Taken from https://github.com/saethone/SWFFGSMacros.
+
+>This macro generates a random number of credits for your party. It will allow you to enter about how many credits you want to give each player and the number of players in your party (I set these at 25 and 4 by default, as I figure most mooks will have 100 credits or so on them), but of course you can change these values by editing line 3.
+>
+>I then randomized that number between about half to 1.25 of what you entered just to give it a little bit of randomness - but ensures it'll always end up as a whole number. It then multiplies that number by however many players you have, lets them know how many total credits they found, and how many credits that is per player in the chat.
+
+```javascript
+let d = new Dialog({
+    title: "Random Credits",
+    content:'<p>Enter a rough number of credits per player, and the total number of players</p><div>Credits: <input name="credits" class="credits" style="width:40%" type="text" value="25" data-dtype="String" /></div><div>Players: <input name="players" class="players" style="width:40%" type="text" value="4" data-dtype="String" /></div>',
+    buttons: {
+     one: {
+      icon: '<i class="fas fa-check"></i>',
+      label: "Roll Credits",
+      callback: (html) => {
+         let credits;
+         credits =(parseInt(html.find(".credits").val(), 10));
+         if (isNaN(credits)) {credits = 0;}
+         let players;
+         players = parseInt(html.find(".players").val(), 10);
+         if (isNaN(players)) {players = 1;}
+         let lowcredits;
+         lowcredits = credits * .5;
+         let highcredits;
+         highcredits = credits * 1.25;
+         credits = (Math.floor(Math.random() * (highcredits, lowcredits+1)) + lowcredits);
+         credits = Math.ceil(credits/players)*players;
+         let creditstotal;
+         creditstotal = credits * players;
+         let message;
+         let chatData;
+         message = '<div>The players found <span style="font-weight:bold; background:#FFFF99">' + creditstotal + '</span> Credits! Thats <span style="font-weight:bold; background:#FFFF99">' + credits + '</span> for each of the <span style="font-weight:bold; background:#FFFF99">' + players + '</span> players.</div>';
+         chatData = { 
+             user:game.user.id,
+             speaker:game.user,
+             content:message
+         };
+         ChatMessage.create(chatData, {});
+       }
+     },
+ two: {
+    icon: '<i class="fas fa-times"></i>',
+    label: "Cancel",
+    callback: () => console.log("Closed Credits")
+     }   
+   },
+   default: "two",
+   close: () => console.log("This always is logged no matter which option is chosen")
+ });
+ d.render(true);
+```
