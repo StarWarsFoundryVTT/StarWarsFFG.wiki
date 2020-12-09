@@ -2,7 +2,19 @@
 [Dice So Nice!](https://foundryvtt.com/packages/dice-so-nice/) provides a 3d simulation when dice are rolled.
 
 # Combat Utility Belt
-[Combat Utility Belt](https://foundryvtt.com/packages/combat-utility-belt/) allows you to add custom token status effects and is highly recommended. You can additionally remove the default status effects.
+[Combat Utility Belt](https://foundryvtt.com/packages/combat-utility-belt/) allows you to add custom token status effects and is highly recommended. 
+
+You can additionally remove the default status effects. To do so:
+1. Activate the module
+1. Select `Condition Lab` from the Game Settings tab of Foundry
+1. Select `Other/Imported` and add images as desired
+1. Save
+
+Note that this leaves the default effects. If you wish to remove them, you can!
+1. Select `CUBPuter` from the Game Settings tab of Foundry
+1. Select `Enhanced Conditions` from the resulting CUB menu
+1. Check `Remove Default Status Effects`
+1. Save
 
 # Status Icon Counters
 [Status Icon Counters](https://foundryvtt.com/packages/statuscounter/) allows dynamically including numbers in token status effects for e.g. stimpack usage.
