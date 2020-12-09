@@ -45,5 +45,5 @@
 * [Space Opera](https://immortalnights.com/product/space-opera-do-not-add-to-the-shopping-cart/)
 * [Max XIII](https://drive.google.com/drive/folders/1AJypYYsqLh4j16h6a0UwH9te3Btu1goT)
 
-## Efects
+## Effects
 * [Wonderful token effects](https://www.reddit.com/r/swrpg/comments/ga9xq0/roll20_token_marker_set_version_2/)
