@@ -4,7 +4,7 @@
 # Combat Utility Belt
 [Combat Utility Belt](https://foundryvtt.com/packages/combat-utility-belt/) allows you to add custom token status effects and is highly recommended. 
 
-You can additionally remove the default status effects. To do so:
+To add additional effects:
 1. Activate the module
 1. Select `Condition Lab` from the Game Settings tab of Foundry
 1. Select `Other/Imported` and add images as desired
