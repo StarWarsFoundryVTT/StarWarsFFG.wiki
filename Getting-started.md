@@ -74,3 +74,5 @@ Now that you've got gear, skills, NPCs, etc, you might be wondering what you sho
 1. Create injuries
 1. Create custom items
 1. Begin collecting [assets and artwork](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets)
+
+It may be helpful to create custom items with +1 soak, +2 soak, etc to quickly correct NPCs which didn't import correctly (you can then drag these items onto the appropriate NPCs so they have the correct soak without having to search for an item which gives that amount of soak.)
