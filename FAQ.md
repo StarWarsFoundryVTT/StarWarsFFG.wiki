@@ -2,6 +2,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-use-the-dev-branch>How do I use the dev branch?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-manually-roll-dice>How do I manually roll dice?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-include-dice-symbols-in-journals>How do I include dice symbols in journals?
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ/_edit#how-does-initiative-work>How does Initiative work?  It's supposed to say PC or NPC slot!
 
 # How do I use the dev branch?
 The Dev Branch requires 0.7.x version of Foundry (currently in Alpha Release as on 9/28/2020)
@@ -76,3 +77,19 @@ To add the dice and symbols to text within the system, we use the same codes and
 |Add Difficulty Symbol|[ADDDIFFICULTY] or [DD]  |
 |Upgrade Difficulty Symbol|[UPDIFFICULTY] or [UD]  |
 |Cancel Threat Symbol|[CANTHREAT] or [CT]  |
+
+# How does Initiative work?
+
+The current core Foundry (v0.7.x) does not support generic initiative slots.  There is a macro that was provided by a community user that will rename the slots to PC or NPC.  NOTE!  This does not change the token attached to each slot, but it does change the name of the slot.
+```
+const cmbt = game.combat;
+function hasPlayer(c){
+    if(c.actor.hasPlayerOwner)
+    return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/PC.png",name:"PC"}
+    else
+    return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/NPC.png",name:"NPC"}
+}
+let updates = {};
+updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
+cmbt.updateEmbeddedEntity("Combatant", updates);
+```
