@@ -85,9 +85,9 @@ The current core Foundry (v0.7.x) does not support generic initiative slots.  Th
 const cmbt = game.combat;
 function hasPlayer(c){
     if(c.actor.hasPlayerOwner)
-    return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/PC.png",name:"PC"}
+    return {_id: c._id,img: "icons/svg/mystery-man.svg",name:"PC"}
     else
-    return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/NPC.png",name:"NPC"}
+    return {_id: c._id,img: "icons/svg/mystery-man-black.svg",name:"NPC"}
 }
 let updates = {};
 updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
