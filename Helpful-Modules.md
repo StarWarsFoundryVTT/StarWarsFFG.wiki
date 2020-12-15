@@ -16,6 +16,8 @@ Note that this leaves the default effects. If you wish to remove them, you can!
 1. Check `Remove Default Status Effects`
 1. Save
 
+Check out the [effects page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets#effects) for the asset pack some of us use!
+
 # Status Icon Counters
 [Status Icon Counters](https://foundryvtt.com/packages/statuscounter/) allows dynamically including numbers in token status effects for e.g. stimpack usage.
 
