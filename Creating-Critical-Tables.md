@@ -31,17 +31,8 @@ To do this:
 
 ![](https://i.imgur.com/NDrWvPg.png)
 
-4. Copy and paste the following into "Command"
+4. [Copy and paste the code found here](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#create-critical-injuries-table) into "Command"
 
-```javascript
-let critdamagevalues = game.items.filter(item => item.data.type === "criticalinjury");
-
-let sorted = critdamagevalues.sort((a,b) => { return a.data.data.min < b.data.data.min ? -1 : a.data.data.min > b.data.data.min ? 1 : 0});
-
-let rollresults = sorted.map(item => { return { type: 1, img: item.data.img, collection: "Item", weight: 1, range: [item.data.data.min, item.data.data.max], resultId: item.data._id, text: item.data.name }});
-
-RollTable.create({ name: "Critical Injuries", results: rollresults, formula: "1d100" })
-```
 5. Click Execute 
 
 Now, on your rollable tables panel, you will see a "Critical Injuries" table.
@@ -56,74 +47,10 @@ Next, repeat the above step for Critical Ship Damage, with the following changes
 
 * Create a new Critical Damage folder
 * New items use the type criticaldamage instead of criticalinjury 
-* When creating the Critical Ship Damage table use the following macro:
-
-```javascript
-let critdamagevalues = game.items.filter(item => item.data.type === "criticaldamage");
-
-let sorted = critdamagevalues.sort((a,b) => { return a.data.data.min < b.data.data.min ? -1 : a.data.data.min > b.data.data.min ? 1 : 0});
-
-let rollresults = sorted.map(item => { return { type: 1, img: item.data.img, collection: "Item", weight: 1, range: [item.data.data.min, item.data.data.max], resultId: item.data._id, text: item.data.name }});
-
-RollTable.create({ name: "Critical Damage", results: rollresults, formula: "1d100" })
-```
+* When creating the Critical Ship Damage [use this code instead](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#create-critical-hits-table)
 
 # Add the Critical Roll Macro
 
 1. After creating one or both tables, return to the **Macro Directory** and create a new Macro.
 2. Name your macro Critical Roll, keep the type as script, and click "Create New Macro Command".
-3. Enter the following into the Command section:
-
-```javascript
-const tables = game.tables.map(table => {
-  return `<option value="${table.data._id}">${table.data.name}</option>`
-})
-let d = new Dialog({
-  title: "Critical Roll",
-  content: `<p>Select table and modifier</p>
-    <div class="grid grid-2col">
-      <div>Modifier: 
-        <input name="modifier" class="modifier" style="width:50%" type="text" placeholder="0" data-dtype="String" />
-      </div>
-      <div>
-        Table: <select class="crittable">${tables.join("")}</select>
-      </div>
-    </div>`,
-  buttons: {
-    one: {
-      icon: '<i class="fas fa-check"></i>',
-      label: "Roll Critical",
-      callback: (html) => {
-        let modifier;
-        modifier = parseInt(html.find(".modifier").val(), 10);
-        if(isNaN(modifier)) {
-          modifier = 0;
-        }
-        const table = html.find(".crittable :selected").val();
-        const critRoll = new Roll(`1d100 + ${modifier}`);
-        const tableResult= game.tables.get(table).draw({roll: critRoll, displayChat: true});
-      }
-    },
-    two: {
-      icon: '<i class="fas fa-times"></i>',
-      label: "Cancel",
-      callback: () => console.log("Chose Two")
-    }
-  },
-  default: "two",
-  close: () => console.log("This always is logged no matter which option is chosen")
-});
-d.render(true);
-```
-
-If done correctly, the macro should present a dialog that looks like this:
-
-![](https://i.imgur.com/3Khpffj.png)
-
-And the result should look like this:
-
-![](https://i.imgur.com/PBLkG3N.png)
-
-The resulting injury can be dragged onto the character sheet to apply it:
-
-![](https://i.imgur.com/dj9Rnsz.png)
+3. [Follow the directions here](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#roll-critical-injuries-from-a-table)
