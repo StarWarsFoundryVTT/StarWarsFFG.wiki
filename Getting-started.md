@@ -71,7 +71,7 @@ Because this adversaries data is not set up to use OggDude data, the adversaries
 
 ## What next?
 Now that you've got gear, skills, NPCs, etc, you might be wondering what you should do next. Recommended next steps:
-1. Create injuries
+1. [Create the critical tables](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-Critical-Tables)
 1. Create custom items
 1. Begin collecting [assets and artwork](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets)
 
