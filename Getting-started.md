@@ -45,9 +45,7 @@ To import the vast majority of item data, you can use the OggDude dataset import
 8. Select the types of things you'd like to import
 9. Click `Start Import`
 
-The resulting data is added to a series of Compendiums. Here is a video of it in action:
-
-![]()
+The resulting data is added to a series of Compendiums. 
 
 ![The Data file zipped](https://i.imgur.com/rfQPJss.png)
 
