@@ -47,7 +47,7 @@ To import the vast majority of item data, you can use the OggDude dataset import
 
 The resulting data is added to a series of Compendiums. Here is a video of it in action:
 
-![](https://gfycat.com/evergreenecstaticbrownbutterfly.gif)
+![]()
 
 ![The Data file zipped](https://i.imgur.com/rfQPJss.png)
 
