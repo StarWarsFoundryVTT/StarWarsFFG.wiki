@@ -1,10 +1,14 @@
 ##### Table of Contents
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#why-cant-i-set-species-specialization-or-career>Why can't I set species, specialization, or career?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-use-the-dev-branch>How do I use the dev branch?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-manually-roll-dice>How do I manually roll dice?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-include-dice-symbols-in-journals>How do I include dice symbols in journals?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-does-initiative-work>How does Initiative work?  It's supposed to say PC or NPC slot!
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-import-a-new-skill>How do I import a new skill?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-change-the-default-skill-list>How do I change the default skill list?
+
+# Why can't I set species, specialization, or career?
+These are drag-and drop fields - you don't type anything. Instead, you must drag e.g. a species which has already been created onto the character sheet.
 
 # How do I use the dev branch?
 The Dev Branch requires 0.7.x version of Foundry (currently in Alpha Release as on 9/28/2020)
