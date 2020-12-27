@@ -1,5 +1,6 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started>Getting started
     * [Create the critical tables](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-Critical-Tables)
+    * [Create custom skills](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-custom-skill-lists)
 * Helpful resources
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets>Assets & Artwork
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Misc-Helpful-stuff>Misc
