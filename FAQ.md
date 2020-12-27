@@ -101,7 +101,7 @@ cmbt.updateEmbeddedEntity("Combatant", updates);
 1. Select System Settings
 1. Locate the Skill List Importer and click the button.
 1. You will be prompted to select a `*.json` file for upload.
-1. See below for file schema
+1. See [this page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-custom-skill-lists) for file schema
 1. Click `Start Import`
 1. The file will upload and the page will refresh to load the new skill set, it is not selected by default so please follow the directions above to select the new skill set.
 
