@@ -3,6 +3,8 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-manually-roll-dice>How do I manually roll dice?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-include-dice-symbols-in-journals>How do I include dice symbols in journals?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-does-initiative-work>How does Initiative work?  It's supposed to say PC or NPC slot!
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-import-a-new-skill>How do I import a new skill?
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-change-the-default-skill-list>How do I change the default skill list?
 
 # How do I use the dev branch?
 The Dev Branch requires 0.7.x version of Foundry (currently in Alpha Release as on 9/28/2020)
@@ -93,3 +95,19 @@ let updates = {};
 updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
 cmbt.updateEmbeddedEntity("Combatant", updates);
 ```
+
+# How do I import a new skill?
+1. Open the configuration settings window.
+1. Select System Settings
+1. Locate the Skill List Importer and click the button.
+1. You will be prompted to select a `*.json` file for upload.
+1. See below for file schema
+1. Click `Start Import`
+1. The file will upload and the page will refresh to load the new skill set, it is not selected by default so please follow the directions above to select the new skill set.
+
+# How do I change the default skill list?
+1. Open the configuration settings window.
+1. Select System Settings
+1. Locate the `Change Skill` Theme option drop down.
+1. Select a new Skill Set theme and then click save. (There are two default ones `starwars` and `genesys`)
+1. Creating a new character should now display the new skills set.
