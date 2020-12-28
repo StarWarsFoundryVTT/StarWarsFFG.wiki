@@ -3,6 +3,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#create-critical-hits-table>Create critical hits table
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#roll-critical-injuries-from-a-table>roll-critical-injuries-from-a-table
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#generate-random-number-of-credits-for-players>Generate credit amount for players
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#replace-actors-in-combat-with-generic-names>Replace actors in combat with generic names
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
@@ -138,4 +139,18 @@ let d = new Dialog({
    close: () => console.log("This always is logged no matter which option is chosen")
  });
  d.render(true);
+```
+
+# Replace actors in combat with generic names
+```
+const cmbt = game.combat;
+function hasPlayer(c){
+    if(c.actor.hasPlayerOwner)
+    return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/PC.png",name:"PC"}
+    else
+    return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/NPC.png",name:"NPC"}
+}
+let updates = {};
+updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
+cmbt.updateEmbeddedEntity("Combatant", updates);
 ```
