@@ -3,7 +3,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#create-critical-hits-table>Create critical hits table
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#roll-critical-injuries-from-a-table>roll-critical-injuries-from-a-table
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#generate-random-number-of-credits-for-players>Generate credit amount for players
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#replace-actors-in-combat-with-generic-names>Replace actors in combat with generic names
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#auto-rename-combat-slots>Auto-rename combat slots
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
@@ -141,7 +141,14 @@ let d = new Dialog({
  d.render(true);
 ```
 
-# Replace actors in combat with generic names
+# Auto-rename combat slots
+1. Create the macro included below, *being careful to update the paths to your image files*
+    * **BE SURE TO NAME THIS MACRO `COMBAT`**
+1. Install the [VTT Hook Macros](https://foundryvtt.com/packages/launchmacro/) module if it isn't already installed
+1. Create a journal entry called `Hook Macros` (this is case sensitive)
+1. Set the contents of the journal entry to `@Hook[renderCombatTracker] @Macro[Combat]`
+1. Your combat tracker will now auto-update names and icons
+
 ```
 const cmbt = game.combat;
 function hasPlayer(c){
