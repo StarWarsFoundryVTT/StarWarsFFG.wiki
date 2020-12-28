@@ -142,7 +142,7 @@ let d = new Dialog({
 ```
 
 # Replace actors in combat with generic names
-```
+```json
 const cmbt = game.combat;
 function hasPlayer(c){
     if(c.actor.hasPlayerOwner)
