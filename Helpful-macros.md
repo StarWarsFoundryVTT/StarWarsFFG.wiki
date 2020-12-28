@@ -152,7 +152,7 @@ let d = new Dialog({
 ```
 const cmbt = game.combat;
 function hasPlayer(c){
-    if (c.actor.hasPlayerOwner)
+    if(c.actor.token.data.disposition === 1)
         return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/PC.png",name:"PC"}
     else
         return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/NPC.png",name:"NPC"}
