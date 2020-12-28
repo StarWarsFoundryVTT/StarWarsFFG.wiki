@@ -142,13 +142,13 @@ let d = new Dialog({
 ```
 
 # Replace actors in combat with generic names
-```json
+```
 const cmbt = game.combat;
 function hasPlayer(c){
-    if(c.actor.hasPlayerOwner)
-    return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/PC.png",name:"PC"}
+    if (c.actor.hasPlayerOwner)
+        return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/PC.png",name:"PC"}
     else
-    return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/NPC.png",name:"NPC"}
+        return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/NPC.png",name:"NPC"}
 }
 let updates = {};
 updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
