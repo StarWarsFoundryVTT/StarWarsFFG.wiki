@@ -161,3 +161,4 @@ let updates = {};
 updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
 cmbt.updateEmbeddedEntity("Combatant", updates);
 ```
+Note that you'll get a syntax error if you run the macro without an active combat.
