@@ -7,6 +7,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-import-a-new-skill>How do I import a new skill?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-change-the-default-skill-list>How do I change the default skill list?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-manage-minion-groups-as-vehicles-eg-a-group-of-tie-fighters>How do I manage minion groups as vehicles, e.g. a group of TIE fighters?
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#help-items-dont-have-special-qualities-linked-anymore>Help! Items don't have special qualities linked anymore
 
 # Why can't I set species, specialization, or career?
 These are drag-and drop fields - you don't type anything. Instead, you must drag e.g. a species which has already been created onto the character sheet.
@@ -119,3 +120,6 @@ cmbt.updateEmbeddedEntity("Combatant", updates);
 
 # How do I manage minion groups as vehicles, e.g. a group of TIE fighters?
 General consensus is currently to use a TIE token per fighter in the minion group and then have a minion group of pilots defined in Foundry for actually rolling. If one of the TIEs is destroyed, you update the pilot group to reflect 1 fewer pilots being alive.
+
+# Help! Items don't have special qualities linked anymore
+You need to import item qualities at the same time as weapons, gear, and armor (even if you already have item qualities imported).
