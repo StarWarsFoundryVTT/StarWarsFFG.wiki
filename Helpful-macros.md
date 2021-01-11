@@ -4,6 +4,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#roll-critical-injuries-from-a-table>roll-critical-injuries-from-a-table
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#generate-random-number-of-credits-for-players>Generate credit amount for players
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#auto-rename-combat-slots>Auto-rename combat slots
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-die-to-next-allied-slot>Add a boost die to next allied slot
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
@@ -162,3 +163,62 @@ updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
 cmbt.updateEmbeddedEntity("Combatant", updates);
 ```
 Note that you'll get a syntax error if you run the macro without an active combat.
+
+# Add a boost die to next allied slot
+This macro can be used to add a reminder for using boost dice acquired via advantage in combat. Works for PCs and NPCs. Token disposition MUST be set.
+```javascript
+/* 
+    Description: Adds a boost die reminder to the next initiative slot with the same disposition as the current slot (e.g. adds a reminder for the next PC slot)
+    Author: Wrycu
+    Date: 2021-01-09
+    NOTE: This macro requires setting the disposition of tokens properly
+    NOTE: This macro requires the "Turn Alert" module
+*/
+
+function find_applicable_slot(current_disposition) {
+    /* given a combat slot, find the next available slot with the same disposition */
+    var search_id = game.combat.current.turn;
+    for (var i = search_id + 1; i < game.combat.combatants.length; i++) {
+        if (game.combat.turns[i].token.disposition === current_disposition) {
+            return [0, game.combat.turns[i]._id];
+        }
+    }
+    for (var i = 0; i <= search_id; i++) {
+        if (game.combat.turns[i].token.disposition === current_disposition) {
+            return [1, game.combat.turns[i]._id];
+        }
+    }
+    return [0, false];
+}
+
+// validate the required module is loaded
+if (typeof TurnAlert === "undefined")
+    ui.notifications.error("It appears TurnAlert is not installed - please do so before using this macro");
+else if (!game.combat)
+    ui.notifications.warn("You must have an active combat to use this macro")
+else {
+    // set up the type of die we'll be sending a reminder about
+    var die_type = "bo";
+    // determine if the current slot is friendly, neutral, or enemy
+    var current_disposition = game.combat.getCombatantByToken(game.combat.current.tokenId).token.disposition;
+    // find the next slot with a disposition matching the current. this may be itself (in the next round)
+    var data = find_applicable_slot(current_disposition);
+    // check if we successfully found a token or not. it shouldn't be possible to fail to find one, but who knows.
+    if (data[1] === false)
+        ui.notifications.warn("Unable to find any actor with the correct disposition")
+    else
+    {
+        var message = "[Reminder] The active character has a [" + die_type + "].";
+        // create the alert object
+        const alertData = {
+            round: data[0],
+            roundAbsolute: false, // we want relative round numbers
+            turnId: data[1],
+            message: message,
+            label: "Available die reminder",
+        };
+        // create the alert itself
+        TurnAlert.create(alertData);
+    }
+}
+```
