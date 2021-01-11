@@ -5,6 +5,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#generate-random-number-of-credits-for-players>Generate credit amount for players
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#auto-rename-combat-slots>Auto-rename combat slots
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-die-to-next-allied-slot>Add a boost die to next allied slot
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-or-setback-die-to-targeted-actor>Add a boost or setback die to targeted actor
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
@@ -221,4 +222,65 @@ else {
         TurnAlert.create(alertData);
     }
 }
+```
+
+# Add a boost or setback die to targeted actor
+The following macro can be used (by the GM or players) to set a boost or setback die status effect on the token targeted by them.
+```javascript
+/* add a boost or setback die targeted actor */
+
+/* 
+    Description: Adds a boost or setback die targeted actor
+    Author: Wrycu
+    Date: 2021-01-09
+    NOTE: This macro requires some configuration; see below
+    NOTE: This macro requires an active target from the user running it
+    TODO: Detect if StatusIcons is active and increment if it is
+*/
+
+/* CONFIGURE ME */
+// select the base directory to your images (MUST CONTAIN TRAILING SLASH)
+var base_path = "icons/svg/";
+// select your image names
+var images = {
+    boost: "skull.svg",
+    setback: "unconscious.svg"
+}
+/* DO NOT EDIT BELOW HERE UNLESS YOU KNOW WHAT YOU'RE DOING */
+
+function set_token_status(path) {
+    game.user.targets.values().next()['value'].toggleEffect(path);
+}
+
+var selection = "boost";
+
+/* dialog stuff */
+let d = new Dialog({
+  title: "Critical Roll",
+  content: `<p>Select status to apply</p>`,
+  buttons: {
+    one: {
+      icon: '<i class="fas fa-arrow-up"></i>',
+      label: "Boost die",
+      callback: (html) => {
+        set_token_status(base_path + images['boost'])
+      }
+    },
+    two: {
+      icon: '<i class="fas fa-arrow-down"></i>',
+      label: "Setback die",
+      callback: (html) => {
+        set_token_status(base_path + images['setback'])
+      }
+    },
+    three: {
+      icon: '<i class="fas fa-times"></i>',
+      label: "Cancel",
+      callback: () => console.log("Chose cancel")
+    }
+  },
+  default: "three",
+  close: () => console.log("This always is logged no matter which option is chosen")
+});
+d.render(true);
 ```
