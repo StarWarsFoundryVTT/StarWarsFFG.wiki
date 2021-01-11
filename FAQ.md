@@ -32,10 +32,7 @@ There are usually fixes every 1-3 days, so to get the updated dev branch code fo
 If you need additional help install the dev branch, see this video [https://www.youtube.com/watch?v=1zVldcdQAF4](https://www.youtube.com/watch?v=1zVldcdQAF4) or ask in the Foundry Discord, starwars-ffg channel.
 
 
-
 # How do I manually roll dice?
-
-The Dev Branch (v1.0) includes native Die Rolling functionality.
 
 To roll Narrative Dice use the command:
 
@@ -45,12 +42,12 @@ Narrative Die Types
 
 |Type|Die Color|Code|
 |-|-|-|
-|Ability|yellow|a|
+|Ability|green|a|
 |Boost|blue|b|
 |Challenge|red|c|
 |Difficulty|purple|d|
 |Force|white|f|
-|Proficiency|green|p|
+|Proficiency|yellow|p|
 |Setback|black|s|
 
 These can be strung together to create complex dice pools.
@@ -123,3 +120,6 @@ General consensus is currently to use a TIE token per fighter in the minion grou
 
 # Help! Items don't have special qualities linked anymore
 You need to import item qualities at the same time as weapons, gear, and armor (even if you already have item qualities imported).
+
+# Is there an Oggdude Dataset with all the information filled in that I can import?
+Detailed information about Items, Careers, Species, etc. is the IP of Asmodee (parent company of Fantasy Flight Games and Edge Studios), and there exist no license or permission to distribute this content. As such, distribution of any full dataset such as that would be illegal and against the Foundry TOS. Please do not ask for, provide, or discuss such information on the Foundry discord or on this Github.
