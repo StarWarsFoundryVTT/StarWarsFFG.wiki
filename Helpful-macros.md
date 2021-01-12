@@ -158,7 +158,7 @@ function hasPlayer(c){
         return {_id: c._id, img: "systems/starwarsffg/images/dice/starwars/lightside.png", name:"PC"};
     } 
     else {
-        return {_id: c._id, img: "systems/starwarsffg/images/dice/starwars/lightside.png", name:"NPC"};
+        return {_id: c._id, img: "systems/starwarsffg/images/dice/starwars/darkside.png", name:"NPC"};
     }
 }
 let updates = {};
