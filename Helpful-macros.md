@@ -151,7 +151,7 @@ let d = new Dialog({
 1. Set the contents of the journal entry to `@Hook[renderCombatTracker] @Macro[Combat]`
 1. Your combat tracker will now auto-update names and icons
 
-```
+```js
 const cmbt = game.combat;
 function hasPlayer(c){
     if(c.actor?.token?.data?.disposition === 1 || c.token?.disposition === 1) {
