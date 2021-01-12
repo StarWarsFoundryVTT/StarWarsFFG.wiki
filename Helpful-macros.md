@@ -154,10 +154,12 @@ let d = new Dialog({
 ```
 const cmbt = game.combat;
 function hasPlayer(c){
-    if(c.actor.token.data.disposition === 1)
-        return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/PC.png",name:"PC"}
-    else
-        return {_id: c._id,img: "assets/shadowrun/portraits/shilouette/NPC.png",name:"NPC"}
+    if(c.actor?.token?.data?.disposition === 1 || c.token?.disposition === 1) {
+        return {_id: c._id,img: "assets/portraits/PC.png",name:"PC"};
+    } 
+    else {
+        return {_id: c._id,img: "assets/portraits/NPC.png",name:"NPC"};
+    }
 }
 let updates = {};
 updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
