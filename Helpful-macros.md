@@ -155,10 +155,10 @@ let d = new Dialog({
 const cmbt = game.combat;
 function hasPlayer(c){
     if(c.actor?.token?.data?.disposition === 1 || c.token?.disposition === 1) {
-        return {_id: c._id,img: "assets/portraits/PC.png",name:"PC"};
+        return {_id: c._id, img: "systems/starwarsffg/images/dice/starwars/lightside.png", name:"PC"};
     } 
     else {
-        return {_id: c._id,img: "assets/portraits/NPC.png",name:"NPC"};
+        return {_id: c._id, img: "systems/starwarsffg/images/dice/starwars/lightside.png", name:"NPC"};
     }
 }
 let updates = {};
