@@ -8,8 +8,18 @@ This page will describe how to use this system with Genesys.
 # How to install 
 See the [Getting Started Page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started) and follow the instructions in [Running Foundry](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#running-foundry), [Installing Star Wars FFG](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#installing-star-wars-ffg) and finally [Creating a World](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#creating-a-world)
 
+# Customizing your World for Genesys
+After launching your world, go to **Game Setting**-->**Configure Game Settings**-->**System Setting**
+Change the **Choose Dice Theme** to **genesys**
+change the **Choose Skill Theme** to **genesys** (Note that if you need a custom set of skills, you'll need to update it to your Skills theme, see below under Importing Data)
+
+
 # Importing Data
 Using Genesys allows you to create your own system and you may not have the list of Skills, Talents and adversaries.
+
+For your setting, you may want to create your own list of skills, follow [this Wiki entry](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-custom-skill-lists).
+
+
 
 ## What next?
 Now that you've got gear, skills, NPCs, etc, you might be wondering what you should do next. Recommended next steps:
