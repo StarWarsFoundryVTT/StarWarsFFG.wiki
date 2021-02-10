@@ -1,6 +1,10 @@
 This page will describe how to use this system with Genesys.
 
-[[_TOC_]]
+##### Table of Contents
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-Started-with-Genesys#how-to-install>How to install
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-Started-with-Genesys#importing-data>Importing data
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-Started-with-Genesys#what-next>What next?
+
 # How to install 
 See the [Getting Started Page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started) and follow the instructions in [Running Foundry](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#running-foundry), [Installing Star Wars FFG](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#installing-star-wars-ffg) and finally [Creating a World](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#creating-a-world)
 
