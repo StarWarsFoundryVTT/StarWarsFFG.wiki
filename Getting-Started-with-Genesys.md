@@ -1,9 +1,10 @@
 This page will describe how to use this system with Genesys.
 
-#How to install# 
+[[_TOC_]]
+# How to install 
 See the [Getting Started Page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started) and follow the instructions in [Running Foundry](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#running-foundry), [Installing Star Wars FFG](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#installing-star-wars-ffg) and finally [Creating a World](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-started#creating-a-world)
 
-#Importing Data#
+# Importing Data
 Using Genesys allows you to create your own system and you may not have the list of Skills, Talents and adversaries.
 
 ## What next?
