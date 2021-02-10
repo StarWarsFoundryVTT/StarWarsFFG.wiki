@@ -13,6 +13,7 @@ After launching your world, go to **Game Setting**-->**Configure Game Settings**
 Change the **Choose Dice Theme** to **genesys**<br/>
 change the **Choose Skill Theme** to **genesys** (Note that if you need a custom set of skills, you'll need to update it to your Skills theme, see below under Importing Data)<br/>
 
+![](https://i.imgur.com/9yz8P2A.png)
 
 # Importing Data
 Using Genesys allows you to create your own system and you may not have the list of Skills, Talents and adversaries.
