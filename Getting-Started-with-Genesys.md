@@ -20,6 +20,20 @@ Using Genesys allows you to create your own system and you may not have the list
 
 For your setting, you may want to create your own list of skills, follow [this Wiki entry](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-custom-skill-lists).
 
+## Importing Genesys Adversaries data
+You can import all of the NPCs listed on [Genesys Adversaries](http://genesysadversaries.dylanpetrusma.com/) as well. To do so:
+1. Navigate to the [Github page](https://github.com/DPetrusma/genesys-adversaries/tree/GenesysVersionSotCadversaries) (NOTE: the current version is in a DEV Branch and not in the Master Branch)
+1. Click the green `Code` button and select `Download ZIP`
+1. From within your world, select `Game Settings`
+1. Click `Configure Settings`
+1. Select `System Settings`
+1. Select `SW Adversaries Importer`
+1. Select the ZIP you downloaded in step 2
+1. Click "Start Import"
+
+**NOTE**
+
+Because this adversaries data is not set up to use OggDude data, the adversaries imported will not have any items from those compendiums, so if there is a typo in the adversaries data, it will show up.
 
 
 ## What next?
