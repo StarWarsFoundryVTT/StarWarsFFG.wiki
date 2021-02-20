@@ -286,3 +286,84 @@ let d = new Dialog({
 });
 d.render(true);
 ```
+
+
+# Set the token default status bar
+The following macro is to be used by the GM to set the default values for the bars on all the actors.
+
+```javascript
+// This will set up the configuration for the Actors' tokens
+// Initial development by Aljovin
+//
+//
+// By design this will set the following:
+// Minion: Top bar : quantity, bottom bar: stats.wounds
+// characters: top bar : stats.strain, bottom bar : stats.wounds
+// vehicules: top bar : stats.systemStrain, bottom bar : stats.hullTrauma
+// The display will be "Always for Owner"
+// 
+// Execute this macro before adding actors to the scene, it will update every actors at once
+// 
+// Release Notes
+// Version 1.0 - Initial version
+
+let applyChanges = false;
+new Dialog({
+  title: `Standardize token Stats Bars`,
+  content: `
+    <form>
+      <div class="form-group">
+        <label>This will update the actor's token to update bars to the standard version.</label>
+       
+      </div>
+      
+    </form>
+    `,
+  buttons: {
+    yes: {
+      icon: "<i class='fas fa-check'></i>",
+      label: `Apply Changes`,
+      callback: () => applyChanges = true
+    },
+    no: {
+      icon: "<i class='fas fa-times'></i>",
+      label: `Cancel Changes`
+    },
+  },
+  default: "yes",
+  close: html => {
+    if (applyChanges) {
+      for ( let actor of game.actors ) {
+        console.log("updating " + actor.data.name);
+        let token = actor.data.token;
+        
+        // Update Token
+        switch (actor.data.type) {
+          case "minion":
+            console.log("minion");
+            actor.data.token.bar1.attribute = "quantity";
+            actor.data.token.bar2.attribute = "stats.wounds";
+            actor.data.token.displayBars = 40;
+            break;
+          case "character":
+            console.log("character");
+            actor.data.token.bar1.attribute = "stats.strain";
+            actor.data.token.bar2.attribute = "stats.wounds";
+            actor.data.token.displayBars = 40;
+            break;
+          case "vehicle":
+            console.log("vehicle");
+            actor.data.token.bar1.attribute = "stats.systemStrain";
+            actor.data.token.bar2.attribute = "stats.hullTrauma";
+            actor.data.token.displayBars = 40;
+            break;
+          default:
+
+        }
+        
+      }
+      console.log("This will always be logged: Tokens updated");
+    }
+  }
+}).render(true);
+```
