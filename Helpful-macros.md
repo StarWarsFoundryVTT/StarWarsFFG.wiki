@@ -6,6 +6,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#auto-rename-combat-slots>Auto-rename combat slots
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-die-to-next-allied-slot>Add a boost die to next allied slot
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-or-setback-die-to-targeted-actor>Add a boost or setback die to targeted actor
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#set-the-token-default-status-bars>Set the token default status bars
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
@@ -288,7 +289,7 @@ d.render(true);
 ```
 
 
-# Set the token default status bar
+# Set the token default status bars
 The following macro is to be used by the GM to set the default values for the bars on all the actors.
 
 ```javascript
