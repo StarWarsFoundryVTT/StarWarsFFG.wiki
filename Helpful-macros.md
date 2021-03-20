@@ -368,3 +368,49 @@ new Dialog({
   }
 }).render(true);
 ```
+# Identify Tokens on Canvas that has Adversary talent
+This is to be used to identify the tokens that have the Adversary Talent and what level it is.
+```
+if (canvas.tokens.objects.children.length === 0)
+  return ui.notifications.error("Please select a token first");
+let adversaryList = "";
+for(let token of canvas.tokens.objects.children)
+{
+    for(let talents of token.actor.data.items){
+        console.log("found talent " + talents.name);
+
+        if (talents.name =="Adversary"){
+            adversaryList += token.actor.name + " : Adversary " + talents.data.ranks.current + "</br>";
+            console.log(adversaryList);
+
+        };
+    };
+
+};
+
+
+
+new Dialog({
+  title: `Adversary levels`,
+  content: `
+    <form>
+     <div class="form-group">
+        <label>Those have Adversary talent:</label>
+       </div>
+     <div class="form-group">
+        </br>` + adversaryList + `
+       </div>
+    </form>
+    `,
+  buttons: {   
+    Cancel: {
+      icon: "<i class='fas fa-times'></i>",
+      label: `Close`
+    },
+  },
+  default: "Cancel",
+  close: html => {
+    
+  }
+}).render(true);
+```
