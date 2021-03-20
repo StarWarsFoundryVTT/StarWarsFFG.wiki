@@ -7,6 +7,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-die-to-next-allied-slot>Add a boost die to next allied slot
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-or-setback-die-to-targeted-actor>Add a boost or setback die to targeted actor
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#set-the-token-default-status-bars>Set the token default status bars
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#identify-tokens-on-canvas-that-has-adversary-talent>Identify tokens on canvas that has Adversary talent
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
