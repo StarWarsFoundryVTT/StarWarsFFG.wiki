@@ -154,18 +154,26 @@ let d = new Dialog({
 1. Your combat tracker will now auto-update names and icons
 
 ```js
-const cmbt = game.combat;
-function hasPlayer(c){
-    if(c.actor?.token?.data?.disposition === 1 || c.token?.disposition === 1) {
-        return {_id: c._id, img: "systems/starwarsffg/images/dice/starwars/lightside.png", name:"PC"};
-    } 
-    else {
-        return {_id: c._id, img: "systems/starwarsffg/images/dice/starwars/darkside.png", name:"NPC"};
+if (game.user.isGM) {
+  const cmbt = game.combat;
+
+  function hasPlayer(c){
+    //console.log(c);
+    if (c.token == null) { return {_id: c._id}; }
+    if (c.token.disposition === 1) {
+        return {_id: c._id,img: "systems/starwarsffg/images/dice/starwars/lightside.png",name:"PC"}
+
+    } else if(c.token.disposition === -1) {
+        return {_id: c._id,img: "systems/starwarsffg/images/dice/starwars/darkside.png",name:"NPC"}
     }
+    return {_id: c._id};
+  }
+
+  if (cmbt != null) {
+    let updates = cmbt.data.combatants.map(c => { return hasPlayer(c) });
+    cmbt.updateEmbeddedEntity("Combatant", updates);
+  }
 }
-let updates = {};
-updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
-cmbt.updateEmbeddedEntity("Combatant", updates);
 ```
 Note that you'll get a syntax error if you run the macro without an active combat.
 
