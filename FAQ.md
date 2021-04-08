@@ -85,19 +85,7 @@ To add the dice and symbols to text within the system, we use the same codes and
 
 # How does Initiative work?
 
-The current core Foundry (v0.7.x) does not support generic initiative slots.  There is a macro that was provided by a community user that will rename the slots to PC or NPC.  NOTE!  This does not change the token attached to each slot, but it does change the name of the slot.
-```
-const cmbt = game.combat;
-function hasPlayer(c){
-    if(c.actor.hasPlayerOwner)
-    return {_id: c._id,img: "icons/svg/mystery-man.svg",name:"PC"}
-    else
-    return {_id: c._id,img: "icons/svg/mystery-man-black.svg",name:"NPC"}
-}
-let updates = {};
-updates= cmbt.data.combatants.map(c => { return hasPlayer(c)});
-cmbt.updateEmbeddedEntity("Combatant", updates);
-```
+The current core Foundry (v0.7.x) does not support generic initiative slots.  There is a macro that was provided by a community user that will rename the slots to PC or NPC.  See [this page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#auto-rename-combat-slots) for the macro.
 
 # How do I import a new skill?
 1. Open the configuration settings window.
