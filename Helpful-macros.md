@@ -377,23 +377,44 @@ new Dialog({
   }
 }).render(true);
 ```
-# Identify Tokens on Canvas that has Adversary talent
-This is to be used to identify the tokens that have the Adversary Talent and what level it is.
-```
+# Identify Tokens on Canvas that has Adversary talent or Defence
+This is to be used to identify the tokens that have the Adversary Talent and Defence and their ranks.
+```javascript
 if (canvas.tokens.objects.children.length === 0)
-  return ui.notifications.error("Please select a token first");
+  return ui.notifications.error("There are no tokens on this scene");
 let adversaryList = "";
 for(let token of canvas.tokens.objects.children)
 {
+  if(token.actor!=null){
+    let _adversaryValue = 0;
+    let _defencemelee = 0;
+    let _defenceranged = 0;
     for(let talents of token.actor.data.items){
         console.log("found talent " + talents.name);
 
         if (talents.name =="Adversary"){
-            adversaryList += token.actor.name + " : Adversary " + talents.data.ranks.current + "</br>";
-            console.log(adversaryList);
-
+            _adversaryValue = talents.data.ranks.current;
         };
     };
+    console.log("check for stats");
+    for(let stats of token.actor.data.modifiers.stats)
+    {
+        console.log("Stats : " + stats.key);
+        if (stats.key =="Defence-Melee" && stats.value !=0){
+          _defencemelee = stats.value;
+        }
+        if (stats.key =="Defence-Ranged" && stats.value !=0){
+          _defenceranged = stats.value
+        }
+    }
+    adversaryList += "<tr><td><strong>" + token.actor.name + "</strong></td><td>";
+    if(_adversaryValue !=0){adversaryList += +_adversaryValue};
+    adversaryList += "</td><td>"; 
+    if(_defencemelee !=0){adversaryList += _defencemelee;};
+    adversaryList += "</td><td>";
+    if(_defenceranged !=0){adversaryList += _defenceranged;};
+    adversaryList += "</td></tr>";
+  }
 
 };
 
@@ -406,8 +427,9 @@ new Dialog({
      <div class="form-group">
         <label>Those have Adversary talent:</label>
        </div>
-     <div class="form-group">
-        </br>` + adversaryList + `
+     <div class="form-group"><table>
+     <tr><td>Nom</td><td>Adversary</td><td>Def. Melee</td><td>Def. Ranged</td></tr>
+        ` + adversaryList + `</table>
        </div>
     </form>
     `,
