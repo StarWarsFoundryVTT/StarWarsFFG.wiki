@@ -28,6 +28,7 @@
     * [TygerModernBasics 1.5](https://cartographyassets.com/assets/tygermodernbase/)
     * [TygerAquatics 2.0](https://cartographyassets.com/assets/tygeraquatics/)
 * [Dungeon Painter Studio](https://store.steampowered.com/app/592260/Dungeon_Painter_Studio/) has a number of free assets and is fairly easy to use
+* [Astral Conflicts - Interstellar Conglomerate Map Assets Pack](https://drive.google.com/drive/folders/1uOVH1cpJKvO0OfPJCZwttQm6se4qCz_4?usp=sharing)
 ## Patreons
 * [Miska's Maps](https://www.patreon.com/miskasmaps/posts)
 * [Heroic Maps](https://www.patreon.com/heroicmaps)
