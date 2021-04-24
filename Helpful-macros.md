@@ -36,7 +36,7 @@ RollTable.create({ name: "Critical Damage", results: rollresults, formula: "1d10
 ```
 
 # Roll Critical Injuries From a Table
-If you create a valid table with **non-compendium** critical injuries (described above), you can use this macro:
+If you create a valid table with **non-compendium** critical injuries (described above), you can use this macro. Note that it requires both tables to contain the word "Critical" in order to have the dropdown display correctly. If using a different language or spelling, change the macro to reflect the correct table names.
 ```javascript
 //Make sure the critical tables are set up first
 const tables = game.tables.map(table => {
@@ -148,7 +148,7 @@ And the result should look like this:
 
 ![](https://i.imgur.com/bnOrMz9.png)
 
-As long as a token was selected, the Critical Injury or Critical Damage should have been automatically applied. If a token was not selected, he resulting injury can be dragged onto the character sheet to apply it:
+As long as a token was selected, the Critical Injury or Critical Damage should have been automatically applied. If a token was not selected, the resulting injury can be dragged onto the character sheet to apply it:
 
 ![](https://i.imgur.com/dj9Rnsz.png)
 
