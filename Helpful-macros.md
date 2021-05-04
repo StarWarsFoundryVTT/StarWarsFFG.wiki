@@ -441,9 +441,10 @@ new Dialog({
 # Identify Tokens on Canvas that has Adversary talent or Defence
 This is to be used to identify the tokens that have the Adversary Talent and Defence and their ranks.
 ```javascript
-if (canvas.tokens.objects.children.length === 0)
-  return ui.notifications.error("There are no tokens on this scene");
-let adversaryList = "";
+if (canvas.tokens.objects.children.length === 0) {
+  ui.notifications.error("There are no tokens on this scene");
+} else {
+  let adversaryList = "";
 for(let token of canvas.tokens.objects.children)
 {
   if(token.actor!=null){
@@ -505,4 +506,5 @@ new Dialog({
     
   }
 }).render(true);
+}
 ```
