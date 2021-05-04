@@ -447,6 +447,7 @@ if (canvas.tokens.objects.children.length === 0) {
     let adversaryList = "";
     for (let token of canvas.tokens.objects.children) {
         if (token.actor != null) {
+            let _adversaryType = "";
             let _adversaryValue = 0;
             let _defencemelee = 0;
             let _defenceranged = 0;
@@ -455,13 +456,15 @@ if (canvas.tokens.objects.children.length === 0) {
                     _adversaryValue = talents.data.ranks.current;
                 };
             };
-            for (let stats of token.actor.data.modifiers.stats) {
-                if (stats.key == "Defence-Melee" && stats.value != 0) {
-                    _defencemelee = stats.value;
-                }
-                if (stats.key == "Defence-Ranged" && stats.value != 0) {
-                    _defenceranged = stats.value
-                }
+
+            _adversaryType = token.actor.data.type.charAt(0).toUpperCase() + token.actor.data.type.substr(1).toLowerCase();
+
+            if (_adversaryType === "Character" || _adversaryType === "Minion") {
+                _defencemelee = token.actor.data.data.stats.defence.melee;
+                _defenceranged = token.actor.data.data.stats.defence.ranged;
+            } else if (_adversaryType === "Vehicle") {
+                //This needs to be adjusted if all four parts of the shield are going to be used.
+                _defencemelee = _defenceranged = token.actor.data.data.stats.shields.fore;
             }
             adversaryList += "<tr><td><strong>" + token.actor.name + "</strong></td><td>";
             if (_adversaryValue != 0) { adversaryList += +_adversaryValue };
