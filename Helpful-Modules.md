@@ -1,3 +1,6 @@
+# FFG Star Wars Enhancements
+[FFG Star Wars Enhacnements](https://foundryvtt.com/packages/ffg-star-wars-enhancements) was built specifically for this system and includes features such as an intro crawl creator, shop generator, and attack animations. Check out the [Wiki](https://github.com/wrycu/StarWarsFFG-Enhancements/wiki) for more info!
+
 # Combat Utility Belt
 [Combat Utility Belt](https://foundryvtt.com/packages/combat-utility-belt/) allows you to add custom token status effects and is highly recommended. 
 
