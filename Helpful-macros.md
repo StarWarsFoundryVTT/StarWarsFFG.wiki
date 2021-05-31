@@ -506,7 +506,7 @@ if (canvas.tokens.objects.children.length === 0) {
 ```
 
 # Remove items from an actor
-The following macro can be used by the GM to remove items, from an actor. Handy for items which aren't rendered in the inventory, such as utility arms.
+The following macro can be used by the GM to remove items from an actor. Handy for items which aren't rendered in the inventory, such as utility arms.
 ```javascript
 /*
     Description: Remove all instances of an item from an actor
