@@ -8,6 +8,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-or-setback-die-to-targeted-actor>Add a boost or setback die to targeted actor
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#set-the-token-default-status-bars>Set the token default status bars
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#identify-tokens-on-canvas-that-has-adversary-talent>Identify tokens on canvas that has Adversary talent
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#remove-items-from-an-actor>Remove items from Actor</a>
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
@@ -501,5 +502,43 @@ if (canvas.tokens.objects.children.length === 0) {
 
         }
     }).render(true);
+}
+```
+
+# Remove items from an actor
+The following macro can be used by the GM to remove items, from an actor. Handy for items which aren't rendered in the inventory, such as utility arms.
+```javascript
+/*
+    Description: Remove all instances of an item from an actor
+    Author: Wrycu
+    Date: 2021-05-31
+    NOTE: This MUST be run as GM
+    NOTE: You MUST configure the values below
+*/
+
+/**********************
+ * Modify values here *
+ **********************/
+let actor_name = "arm man";
+let item_name = "Utility Arm";
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
+
+let my_actor = game.actors.filter(actor => actor.name === actor_name);
+if (my_actor.length === 0) {
+    ui.notifications.warn("Unable to find actor");
+} else {
+    my_actor = my_actor[0];
+    let item = my_actor.data.items.filter(item => item.name === item_name);
+    if (item.length === 0) {
+        ui.notifications.warn("Unable to find item");
+    } else {
+        ui.notifications.info("Found " + item.length + " instances of item; removing");
+        for (var x=0; x < item.length; x++) {
+            let item_id = item[x]._id;
+            my_actor.deleteEmbeddedEntity("OwnedItem", item_id);
+        }
+    }
 }
 ```
