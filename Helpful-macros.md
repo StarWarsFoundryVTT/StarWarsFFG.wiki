@@ -66,6 +66,16 @@ if (actor) {
         if(durableTalent.length > 0) {
             durableRank = durableTalent[0].data.data.ranks.current * 10;
         }
+        // The above will only handle durable talents that have been directly added to the sheet
+        // This will check for talents that have been activated on a character via their specializations
+        var specs = realActor.items.filter(item => item.data.type.toLowerCase() === "specialization")
+        specs.forEach(spec => {
+            var specDurable = spec.data.talentList.filter(item => item.name.toLowerCase() === "durable")
+            if(specDurable.length > 0)
+            {
+                durableRank += specDurable[0].rank * 10;
+            }
+        })
         
     } else {
         var realActor = token.actor;
@@ -75,8 +85,18 @@ if (actor) {
         var durableTalent = token.actor.items.filter(item => item.data.name.toLowerCase() === "durable");
         //If the talent is found multiply it by 10 for the roll
         if(durableTalent.length > 0) {
-        durableRank = durableTalent[0].data.data.ranks.current * 10;
+            durableRank = durableTalent[0].data.data.ranks.current * 10;
         }
+        // The above will only handle durable talents that have been directly added to the sheet
+        // This will check for talents that have been activated on a character via their specializations
+        var specs = realActor.items.filter(item => item.data.type.toLowerCase() === "specialization")
+        specs.forEach(spec => {
+            var specDurable = spec.data.talentList.filter(item => item.name.toLowerCase() === "durable")
+            if(specDurable.length > 0)
+            {
+                durableRank += specDurable[0].rank * 10;
+            }
+        })
     }
 }
 
