@@ -39,7 +39,7 @@ RollTable.create({ name: "Critical Damage", results: rollresults, formula: "1d10
 # Roll Critical Injuries From a Table
 If you create a valid table with **non-compendium** critical injuries (described above), you can use this macro. Note that it requires both tables to contain the word "Critical" in order to have the dropdown display correctly. If using a different language or spelling, change the macro to reflect the correct table names.
 ```javascript
-//Make sure the critical tables are set up first
+//Make sure the critical tables are set up first: https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-Critical-Tables
 const tables = game.tables.map(table => {
     if (table.data.name.includes("Critical")) {
         if (actor != null && ((token.actor.data.type === "vehicle" && table.data.name === "Critical Damage") || (token.actor.data.type === "character" && table.data.name === "Critical Injuries"))) {
@@ -63,20 +63,10 @@ if (actor) {
         //check to see if the character has the Durable talent
         var durableTalent = realActor.items.filter(item => item.data.name.toLowerCase() === "durable");
         //If the talent is found multiply it by 10 for the roll
-        if(durableTalent.length > 0) {
+        if (durableTalent.length > 0) {
             durableRank = durableTalent[0].data.data.ranks.current * 10;
         }
-        // The above will only handle durable talents that have been directly added to the sheet
-        // This will check for talents that have been activated on a character via their specializations
-        var specs = realActor.items.filter(item => item.data.type.toLowerCase() === "specialization")
-        specs.forEach(spec => {
-            var specDurable = spec.data.talentList.filter(item => item.name.toLowerCase() === "durable")
-            if(specDurable.length > 0)
-            {
-                durableRank += specDurable[0].rank * 10;
-            }
-        })
-        
+
     } else {
         var realActor = token.actor;
         //Count the number of injuries the token already has
@@ -84,19 +74,9 @@ if (actor) {
         //check to see if the token has the Durable talent
         var durableTalent = token.actor.items.filter(item => item.data.name.toLowerCase() === "durable");
         //If the talent is found multiply it by 10 for the roll
-        if(durableTalent.length > 0) {
+        if (durableTalent.length > 0) {
             durableRank = durableTalent[0].data.data.ranks.current * 10;
         }
-        // The above will only handle durable talents that have been directly added to the sheet
-        // This will check for talents that have been activated on a character via their specializations
-        var specs = realActor.items.filter(item => item.data.type.toLowerCase() === "specialization")
-        specs.forEach(spec => {
-            var specDurable = spec.data.talentList.filter(item => item.name.toLowerCase() === "durable")
-            if(specDurable.length > 0)
-            {
-                durableRank += specDurable[0].rank * 10;
-            }
-        })
     }
 }
 
@@ -138,12 +118,16 @@ let d = new Dialog({
                         if (value.results.length <= 0) {
                             return;
                         }
-                            
+
                         var firstResult = value.results[0];
-                        var item = game.items.get(firstResult.resultId);
+                        var item = game.items.get(firstResult.data.resultId);
                         if (item != null) {
                             //Add injury to the selected chracter
-                        realActor.createOwnedItem(item);
+                            realActor.createEmbeddedDocuments("Item", [item.toObject()]);
+                            ChatMessage.create({
+                                speaker: { alias: realActor.name, token: realActor.id },
+                                content: item.data.data.description
+                            })
                         }
                     });
                 }
@@ -236,26 +220,22 @@ let d = new Dialog({
 1. Your combat tracker will now auto-update names and icons
 
 ```js
-if (game.user.isGM) {
-  const cmbt = game.combat;
-
-  function hasPlayer(c){
-    //console.log(c);
-    if (c.token == null) { return {_id: c._id}; }
-    if (c.token.disposition === 1) {
-        return {_id: c._id,img: "systems/starwarsffg/images/dice/starwars/lightside.png",name:"PC"}
-
-    } else if(c.token.disposition === -1) {
-        return {_id: c._id,img: "systems/starwarsffg/images/dice/starwars/darkside.png",name:"NPC"}
-    }
-    return {_id: c._id};
+const cmbt = game.combat;
+function hasPlayer(c) {
+  if (c._token?.data?.disposition === 1) {
+    return { _id: c.id, img: "systems/starwarsffg/images/dice/starwars/lightside.png", name: "Friendly" };
+  }
+  else if (c._token?.data?.disposition === 0) {
+    return { _id: c.id, img: "systems/starwarsffg/images/mod-all.png", name: "Neutral" };
+  }
+  else {
+    return { _id: c.id, img: "systems/starwarsffg/images/dice/starwars/darkside.png", name: "Hostile" };
   }
 
-  if (cmbt != null) {
-    let updates = cmbt.data.combatants.map(c => { return hasPlayer(c) });
-    cmbt.updateEmbeddedEntity("Combatant", updates);
-  }
 }
+let updates = {};
+updates = cmbt.data.combatants.map(c => { return hasPlayer(c) });
+cmbt.updateEmbeddedDocuments("Combatant", updates);
 ```
 Note that you'll get a syntax error if you run the macro without an active combat.
 
@@ -468,49 +448,74 @@ if (canvas.tokens.objects.children.length === 0) {
     let adversaryList = "";
     for (let token of canvas.tokens.objects.children) {
         if (token.actor != null) {
-            let _adversaryType = "";
-            let _adversaryValue = 0;
-            let _defencemelee = 0;
-            let _defenceranged = 0;
-            for (let talents of token.actor.data.items) {
-                if (talents.name == "Adversary") {
-                    _adversaryValue = talents.data.ranks.current;
+            if (token.visible) {
+                let _adversaryType = "";
+                let _adversaryValue = 0, _defencemelee = 0, _defenceranged = 0, _soak = 0;
+                for (let talents of token.actor.data.items) {
+                    if (talents.name == "Adversary") {
+                        _adversaryValue = talents.data.data.ranks.current;
+                    };
                 };
-            };
 
-            _adversaryType = token.actor.data.type.charAt(0).toUpperCase() + token.actor.data.type.substr(1).toLowerCase();
+                _adversaryType = token.actor.data.type.charAt(0).toUpperCase() + token.actor.data.type.substr(1).toLowerCase();
 
-            if (_adversaryType === "Character" || _adversaryType === "Minion") {
-                _defencemelee = token.actor.data.data.stats.defence.melee;
-                _defenceranged = token.actor.data.data.stats.defence.ranged;
-            } else if (_adversaryType === "Vehicle") {
-                //This needs to be adjusted if all four parts of the shield are going to be used.
-                _defencemelee = _defenceranged = token.actor.data.data.stats.shields.fore;
+                if (_adversaryType === "Character" || _adversaryType === "Minion") {
+                    _defencemelee = token.actor.data.data.stats.defence.melee;
+                    _defenceranged = token.actor.data.data.stats.defence.ranged;
+                    _soak = parseInt(token.actor.data.data.stats.soak.value);
+                } else if (_adversaryType === "Vehicle") {
+                    //This needs to be adjusted if all four parts of the shield are going to be used.
+                    _defencemelee = _defenceranged = token.actor.data.data.stats.shields.fore;
+                }
+                adversaryList += "<tr><td><strong>" + token.actor.name + "</strong></td><td>";
+                adversaryList += _adversaryType;
+                adversaryList += "</td><td>";
+                if (_adversaryValue != 0) { adversaryList += +_adversaryValue };
+                adversaryList += "</td><td>";
+                if (_defencemelee != 0) { adversaryList += _defencemelee; };
+                adversaryList += "</td><td>";
+                if (_defenceranged != 0) { adversaryList += _defenceranged; };
+                adversaryList += "</td><td>";
+                if (_soak != 0) { adversaryList += _soak; };
+                adversaryList += "</td></tr>";
             }
-            adversaryList += "<tr><td><strong>" + token.actor.name + "</strong></td><td>";
-            if (_adversaryValue != 0) { adversaryList += +_adversaryValue };
-            adversaryList += "</td><td>";
-            if (_defencemelee != 0) { adversaryList += _defencemelee; };
-            adversaryList += "</td><td>";
-            if (_defenceranged != 0) { adversaryList += _defenceranged; };
-            adversaryList += "</td></tr>";
         }
-
     };
+
 
     new Dialog({
         title: `Adversary levels`,
         content: `
-      <form>
-       <div class="form-group">
-          <label>Those have Adversary talent:</label>
-         </div>
-       <div class="form-group"><table>
-       <tr><td>Name</td><td>Adversary</td><td>Def. Melee</td><td>Def. Ranged</td></tr>
-          ` + adversaryList + `</table>
-         </div>
-      </form>
-      `,
+        <style>
+    td {
+        text-align: center;
+        border: 1px black solid;
+    }
+    th {
+        text-align: center;
+        border: 1px black solid;
+        font-size: 18px;
+    }
+</style>
+<form>
+    <div class="form-group">
+        <label>Those have Adversary talent:</label>
+    </div>
+    <div class="form-group">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Adv.</th>
+                <th>Def-M</th>
+                <th>Def-R</th>
+                <th>Soak</th>
+            </tr>
+            ` + adversaryList + `
+        </table>
+    </div>
+</form>
+        `,
         buttons: {
             Cancel: {
                 icon: "<i class='fas fa-times'></i>",
