@@ -51,8 +51,11 @@ The resulting data is added to a series of Compendiums.
 
 ![Imported Data](https://i.imgur.com/S7uopaX.png)
  
-**Note**
+**Note #1**
 If any of the compendiums are blank it also usually means there is an issue with your dataset, but if on the dev branch it could also be a bug, bring it up in the Discord channel.
+
+**Note #2**
+If you plan to import characters from OggDude's, you must first "Import" all the imported OggDude Compendium data into your world first.
 
 ## Importing Star Wars Adversaries data
 You can import all of the NPCs listed on [Star Wars Adversaries](http://swa.stoogoff.com/) as well. To do so:
