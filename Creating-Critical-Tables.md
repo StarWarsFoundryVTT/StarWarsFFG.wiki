@@ -6,7 +6,7 @@ To create critical injury items.
 3. Click the Feather to the right of the folder name OR click Create Item.
 4. In "name" enter the name of the critical injury (e.g. "Stunned")
 5. Change "type" to criticalinjury.
-6. Set "Folder" to Critical Injury.
+6. Set "Folder" to Critical Injuries.
 7. Click "Create New Item".
 
 ![](https://i.imgur.com/Araalgp.png)
