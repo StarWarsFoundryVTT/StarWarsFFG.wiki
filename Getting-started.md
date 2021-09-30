@@ -52,7 +52,12 @@ The resulting data is added to a series of Compendiums.
 ![Imported Data](https://i.imgur.com/S7uopaX.png)
  
 **Note**
+
 If any of the compendiums are blank it also usually means there is an issue with your dataset, but if on the dev branch it could also be a bug, bring it up in the Discord channel.
+
+**Another Note**
+
+Do NOT lock the imported compendiums. If you do so, you will not be able to import PCs or NPCs from OggDude's.
 
 
 ## Importing Star Wars Adversaries data
