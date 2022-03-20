@@ -22,7 +22,7 @@ For your setting, you may want to create your own list of skills, follow [this W
 
 ## Importing Genesys Adversaries data
 You can import all of the NPCs listed on [Genesys Adversaries](http://genesysadversaries.dylanpetrusma.com/) as well. To do so:
-1. Navigate to the [Github page](https://github.com/DPetrusma/genesys-adversaries/tree/GenesysVersion/main) (NOTE: the current version is in a DEV Branch and not in the Master Branch)
+1. Navigate to the [Github page](https://github.com/DPetrusma/genesys-adversaries/tree/GenesysVersion/main) (NOTE: the current version is in a `GenesysVersion/Develop` Branch and not in the Master Branch)
 1. Click the green `Code` button and select `Download ZIP`
 1. From within your world, select `Game Settings`
 1. Click `Configure Settings`
