@@ -62,10 +62,11 @@ if (actor) {
         //Count the number of injuries the character already has
         modifier = realActor.items.filter(item => item.data.type === "criticalinjury" || item.data.type === "criticaldamage").length * 10;
         //check to see if the character has the Durable talent
-        var durableTalent = realActor.items.filter(item => item.data.name.toLowerCase() === "durable");
+        console.log(realActor);
+        var durableTalent = realActor.data.data.talentList.filter(item => item.name.toLowerCase() === "durable");
         //If the talent is found multiply it by 10 for the roll
         if (durableTalent.length > 0) {
-            durableRank = durableTalent[0].data.data.ranks.current * 10;
+            durableRank = durableTalent[0].rank * 10;
         }
 
     } else {
