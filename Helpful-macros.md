@@ -255,14 +255,14 @@ This macro can be used to add a reminder for using boost dice acquired via advan
 function find_applicable_slot(current_disposition) {
     /* given a combat slot, find the next available slot with the same disposition */
     var search_id = game.combat.current.turn;
-    for (var i = search_id + 1; i < game.combat.combatants.length; i++) {
-        if (game.combat.turns[i].token.disposition === current_disposition) {
-            return [0, game.combat.turns[i]._id];
+    for (var i = search_id + 1; i < game.combat.turns.length; i++) {
+        if (game.combat.turns[i].token.data.disposition === current_disposition) {
+            return [0, game.combat.turns[i].data._id];
         }
     }
     for (var i = 0; i <= search_id; i++) {
-        if (game.combat.turns[i].token.disposition === current_disposition) {
-            return [1, game.combat.turns[i]._id];
+        if (game.combat.turns[i].token.data.disposition === current_disposition) {
+            return [1, game.combat.turns[i].data._id];
         }
     }
     return [0, false];
@@ -277,7 +277,7 @@ else {
     // set up the type of die we'll be sending a reminder about
     var die_type = "bo";
     // determine if the current slot is friendly, neutral, or enemy
-    var current_disposition = game.combat.getCombatantByToken(game.combat.current.tokenId).token.disposition;
+    var current_disposition = game.combat.getCombatantByToken(game.combat.current.tokenId).token.data.disposition;
     // find the next slot with a disposition matching the current. this may be itself (in the next round)
     var data = find_applicable_slot(current_disposition);
     // check if we successfully found a token or not. it shouldn't be possible to fail to find one, but who knows.
@@ -294,8 +294,21 @@ else {
             message: message,
             label: "Available die reminder",
         };
+
         // create the alert itself
         TurnAlert.create(alertData);
+
+        let disp_text = "Neutral";
+        if(current_disposition === 1)
+            disp_text = "Friendly";
+        else if(current_disposition === -1)
+            disp_text = "Hostile";
+
+        chat_content = `[${die_type}] has been passed to the next ${disp_text} initiative slot`;
+
+        ChatMessage.create({
+            content: chat_content
+        });
     }
 }
 ```
