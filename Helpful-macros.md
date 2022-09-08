@@ -10,6 +10,8 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#identify-tokens-on-canvas-that-has-adversary-talent-or-defence>Identify tokens on canvas that has Adversary talent
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#remove-items-from-an-actor>Remove items from Actor</a>
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#genesys-talent-pyramid>Genesys Talent Pyramid</a>
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#post-encounter-strain-recovery>Post-Encounter Strain Recovery</a>
+
 
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
@@ -764,5 +766,249 @@ if(canvas.tokens.controlled.length != 1 ) {
     ui.notifications.warn("Please select a single token.");
 } else {
     main();
+}
+```
+
+# Post-Encounter Strain Recovery
+Select a token.  Dialog will provide a choice between Cool and Discipline, rolling the selected one and applying successes and advantages to healing strain.
+```
+/*
+    Desc: Macro for post encounter strain recovery.  Select token,
+          execute, select Cool or Discipline, and click "Recover."
+          It should roll the pool and apply successes and advantages
+          to removing strain on the selected actor.  If there are
+          leftover advantages, it reports that in chat.  MANY MANY
+          THANKS to Blaze for helping me do the preview correctly.
+    Author: AdmiralDave
+    Date:   2022-08-30
+    Note: I've house ruled that Advantage can be spent to recover
+          strain during this post-encounter recovery, as nothing
+          in the description of the rule states that you can't and
+          every other roll in the game suggests using advantage
+          that way.  If you disagree, set advantage_heals_strain
+          below to false.
+*/
+
+//set this to false if you don't want advantage to heal strain
+let advantage_heals_strain = true;
+
+main()
+
+async function main()
+{
+    //Is token selected?
+    if (canvas.tokens.controlled.length != 1)
+    {
+        ui.notifications.error(`A single token must be selected to recover ${qlocal("SWFFG.Strain")}`);
+        return;
+    }
+
+    let using_actor = canvas.tokens.controlled[0].actor;
+
+    let current_strain = using_actor?.data?.data?.stats?.strain?.value;
+    if (current_strain == null || current_strain == undefined || current_strain == 0)
+    {
+        ui.notifications.error(`${using_actor.data.name} has no ${qlocal("SWFFG.Strain")} to heal`);
+        return;
+    }
+
+    show_strain_recovery_popup(using_actor, current_strain);
+}
+
+function update_strain(using_actor, new_strain)
+{
+    using_actor.update({ "data.stats.strain.value": new_strain });
+}
+
+function show_strain_recovery_popup(using_actor, current_strain)
+{
+    let cool_skill = get_skill(using_actor, "Cool");
+    let discipline_skill = get_skill(using_actor, "Discipline");
+
+    let actor_sheet = using_actor.sheet.getData();
+
+    if (cool_skill == null || cool_skill == undefined)
+    {
+        ui.notifications.error(`${using_actor.data.name} is missing ${qlocal("SWFFG.SkillsNameCool")} skill object`);
+        return;
+    }
+
+    if (discipline_skill == null || discipline_skill == undefined)
+    {
+        ui.notifications.error(`${using_actor.data.name} is missing ${qlocal("SWFFG.SkillsNameDiscipline")} skill object`);
+        return;
+    }
+
+    let cool_char = get_characteristic(using_actor, cool_skill);
+    if (cool_char == null || cool_char == undefined)
+    {
+        let local_char = qlocal(`SWFFG.Characteristic${cool_skill.characteristic}`);
+        ui.notifications.error(`${using_actor.data.name} is missing ${local_char} characteristic object`);
+        return;
+    }
+
+    let discipline_char = get_characteristic(using_actor, discipline_skill);
+    if (discipline_char == null || discipline_char == undefined)
+    {
+        let local_char = qlocal(`SWFFG.${discipline_skill.characteristic}`)
+        ui.notifications.error(`${using_actor.data.name} is missing ${local_char} characteristic object`);
+        return;
+    }
+
+    let cool_pool = build_pool(cool_skill, cool_char);
+    let discipline_pool = build_pool(discipline_skill, discipline_char);
+
+    let cool_checked = "";
+    let discipline_checked = "";
+    if (is_skill_better(cool_pool, discipline_pool))
+        cool_checked = " checked";
+    else
+        discipline_checked = " checked";
+
+    let popup_content = `
+<h2>Select Recovery Skill</h2>
+<div class="dice-pool-dialog">
+<p /><input type = "radio" id = "Cool" name = "selected_skill" value = "Cool"${cool_checked} /> ${cool_skill.label} <div id="cool_preview"></div>
+<p /><input type = "radio" id = "Discipline" name = "selected_skill" value = "Discipline"${discipline_checked} /> ${discipline_skill.label} <div id="discipline_preview"></div>
+</div>
+    `;
+
+    let d = new Dialog({
+        title: `Post-Encounter ${qlocal("SWFFG.Strain")} Recovery`,
+        content: popup_content,
+        buttons: {
+            recover: {
+                icon: '<i class="fas fa-check"></i>',
+                label: "Recover",
+                callback: (html) =>
+                {
+                    let we_cool = html.find("#Cool")[0].checked;
+                    let rolled_pool = we_cool ? cool_pool : discipline_pool;
+
+                    //roll direct, update chat, heal strain
+                    let roll_result = new game.ffg.RollFFG(rolled_pool.renderDiceExpression());
+                    roll_result.toMessage({
+                        speaker: {
+                            alias: using_actor.name
+                        },
+                        flavor: `${qlocal("SWFFG.Rolling")} to heal ${qlocal("SWFFG.Strain")}...`
+                    })
+
+                    let min_heal = roll_result.ffg.success;
+                    let max_heal = min_heal;
+                    if(advantage_heals_strain)
+                        max_heal += roll_result.ffg.advantage;
+                    let surplus_advantage = 0;
+                    let healed_strain = max_heal;
+
+                    if (current_strain < max_heal)
+                    {
+                        healed_strain = current_strain;
+                        if (min_heal < current_strain)
+                            surplus_advantage = max_heal - healed_strain;
+                        else
+                            surplus_advantage = roll_result.ffg.advantage;
+                    }
+
+                    let message_content = `
+                        <p>Healed ${healed_strain} ${qlocal("SWFFG.Strain")}
+                        `;
+                    if (surplus_advantage > 0)
+                        message_content += ` with ${surplus_advantage} surplus ${qlocal("SWFFG.Advantage")}`;
+                    message_content += `</p>`;
+
+                    ChatMessage.create({
+                        speaker: {
+                            alias: using_actor.name
+                        },
+                        content: message_content
+                    });
+
+                    update_strain(using_actor, current_strain - healed_strain);
+                }
+            },
+            close: {
+                icon: '<i class="fas fa-times"></i>',
+                label: "Cancel"
+            }
+        },
+        render: html =>
+        {
+            let cool_preview = html.find("#cool_preview")[0];
+            cool_pool.renderPreview(cool_preview);
+
+            let discipline_preview = html.find("#discipline_preview")[0];
+            discipline_pool.renderPreview(discipline_preview);
+
+        }
+    });
+    d.render(true);
+}
+
+//helpers
+//=================
+
+function build_pool(skill, characteristic)
+{
+    let preview_dice_pool = new DicePoolFFG({
+        ability: Math.max(characteristic?.value ? characteristic.value : 0, skill?.rank ? skill.rank : 0),
+        boost: skill.boost,
+        setback: skill.setback,
+        remsetback: skill.remsetback,
+        force: skill.force,
+        advantage: skill.advantage,
+        dark: skill.dark,
+        light: skill.light,
+        failure: skill.failure,
+        threat: skill.threat,
+        success: skill.success,
+        triumph: skill?.triumph ? skill.triumph : 0,
+        despair: skill?.despair ? skill.despair : 0,
+        source: {
+            skill: skill?.ranksource?.length ? skill.ranksource : [],
+            boost: skill?.boostsource?.length ? skill.boostsource : [],
+            remsetback: skill?.remsetbacksource?.length ? skill.remsetbacksource : [],
+            setback: skill?.setbacksource?.length ? skill.setbacksource : [],
+            advantage: skill?.advantagesource?.length ? skill.advantagesource : [],
+            dark: skill?.darksource?.length ? skill.darksource : [],
+            light: skill?.lightsource?.length ? skill.lightsource : [],
+            failure: skill?.failuresource?.length ? skill.failuresource : [],
+            threat: skill?.threatsource?.length ? skill.threatsource : [],
+            success: skill?.successsource?.length ? skill.successsource : [],
+        },
+    });
+    preview_dice_pool.upgrade(Math.min(characteristic.value, skill.rank));
+    return preview_dice_pool;
+}
+
+function qlocal(key)
+{
+    return game.i18n.localize(key);
+}
+
+//get a given skill from the actor
+function get_skill(using_actor, skill_name)
+{
+    return using_actor?.data?.data?.skills[skill_name];
+}
+
+//get the paired characterstic for a skill from the actor
+function get_characteristic(using_actor, skill_obj)
+{
+    return using_actor?.data?.data?.characteristics[skill_obj.characteristic];
+}
+
+function is_skill_better(first_pool, second_pool)
+{
+    let first_total = first_pool.ability + first_pool.proficiency + first_pool.boost;
+    let second_total = second_pool.ability + second_pool.proficiency + second_pool.boost;
+    if(first_total > second_total)
+        return true;
+    if(first_total < second_total)
+        return false;
+    if(first_pool.proficiency > second_pool.proficiency)
+        return true;
+
+    return false;
 }
 ```
