@@ -896,9 +896,12 @@ function show_strain_recovery_popup(using_actor, current_strain)
 
                     let min_heal = roll_result.ffg.success;
                     let max_heal = min_heal;
+                    let surplus_advantage = roll_result.ffg.advantage;
                     if(advantage_heals_strain)
+                    {
                         max_heal += roll_result.ffg.advantage;
-                    let surplus_advantage = 0;
+                        surplus_advantage = 0;
+                    }
                     let healed_strain = max_heal;
 
                     if (current_strain < max_heal)
