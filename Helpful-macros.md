@@ -11,6 +11,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#remove-items-from-an-actor>Remove items from Actor</a>
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#genesys-talent-pyramid>Genesys Talent Pyramid</a>
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#post-encounter-strain-recovery>Post-Encounter Strain Recovery</a>
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#deal-damage-to-target>Deal Damage to Target</a>
 
 
 # Create critical injuries table
@@ -1014,4 +1015,75 @@ function is_skill_better(first_pool, second_pool)
 
     return false;
 }
+```
+
+# Deal Damage to Target
+(V9) This is a GM only macro due to the need to update the target. Select the token that did the attack. Target the one hit by the attack. Use the macro and it will apply wounds or strain accounting for soak, pierce, breach and stun damage. 
+```javascript
+/*
+          Desc: Auto calculates damage from the last successful attack
+          from the attacker to the selected target.
+          Author: Rysarian
+*/
+
+async function main() {
+    if (canvas.tokens.controlled.length === 1) {
+        let attacker = token.actor;
+        console.log(attacker);
+        let result = game.messages.filter(m => m.data.speaker.actor === attacker.id);
+        console.log(result);
+        let messageNum = result.length - 1;
+        let message = result[messageNum];
+        let weapon = message._roll.data;
+
+        if (message._roll.ffg.success > 0) {
+            let targets = message.user.targets;
+            if (targets.size > 0) {
+                let targetToken = await canvas.tokens.get(targets.ids[0]);
+                let soak = parseInt(targetToken.actor.data.data.stats.soak.value);
+                let oldWounds = parseInt(targetToken.actor.data.data.stats.wounds.value);
+                let oldStrain = parseInt(targetToken.actor.data.data.stats.strain.value);
+                let pierce = 0, breach = 0;
+
+                let pierceList = await weapon.data.itemmodifier.filter(w => w.name.toLowerCase() === "pierce");
+                let breachList = await weapon.data.itemmodifier.filter(w => w.name.toLowerCase() === "breach");
+                let isStrain = await weapon.data.itemmodifier.filter(w => w.name.toLowerCase() === "stun damage");
+
+                if (pierceList.length > 0) {
+                    pierce = pierceList[0].data.rank;
+                }
+                if (breachList.length > 0) {
+                    breach = breachList[0].data.rank * 10;
+                }
+
+                let leftoverSoak = (soak - (pierce + breach));
+                leftoverSoak = (leftoverSoak < 0) ? 0 : leftoverSoak;
+                let baseDamage = (weapon.data?.damage?.adjusted) ? weapon.data.damage.adjusted : weapon.data.damage.value;
+                let extraDamage = parseInt(message._roll.ffg.success);
+                let totalDamage = parseInt(baseDamage + extraDamage);
+                let damageTaken = 0;
+                let damageType = "";
+                if (isStrain.length > 0) {
+                    damageTaken = (oldStrain + (totalDamage - leftoverSoak));
+                    damageType = 'data.stats.strain.value';
+                } else {
+                    damageTaken = (oldWounds + (totalDamage - leftoverSoak));
+                    damageType = 'data.stats.wounds.value';
+                }
+
+                
+                await targetToken.actor.update({[damageType]: parseInt(damageTaken)});
+
+            } else {
+                ui.notifications.info("No tokens targeted.");
+            }
+        } else {
+            ui.notifications.info("Attacker missed.");
+        }
+    } else {
+        ui.notifications.info("Please select a single token.");
+    }
+}
+
+main();
 ```
