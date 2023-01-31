@@ -18,13 +18,25 @@
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
 Once you've created the critical injury items, you can create a rollable table using this Macro.
 ```javascript
-let critdamagevalues = game.items.filter(item => item.data.type === "criticalinjury");
+/*
+    Description: Create a roll table for critical injuries from all critical injury items in the world
+    Author: Unknown
+    
+    Release Notes
+    v2 - 2023-01-31 - Updated for Foundry v10 compatability by Wrycu
+    v1 - 2021-05-31 - Initial release
+*/
 
-let sorted = critdamagevalues.sort((a,b) => { return a.data.data.min < b.data.data.min ? -1 : a.data.data.min > b.data.data.min ? 1 : 0});
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
+let critdamagevalues = game.items.filter(item => item.type === "criticalinjury");
 
-let rollresults = sorted.map(item => { return { type: 1, img: item.data.img, collection: "Item", weight: 1, range: [item.data.data.min, item.data.data.max], resultId: item.data._id, text: item.data.name }});
+let sorted = critdamagevalues.sort((a,b) => { return a.system.min < b.system.min ? -1 : a.system.min > b.system.min ? 1 : 0});
 
-RollTable.create({ name: "Critical Injuries", results: rollresults, formula: "1d100" })
+let rollresults = sorted.map(item => { return { type: 1, img: item.img, collection: "Item", weight: 1, range: [item.system.min, item.system.max], resultId: item._id, text: item.name }});
+
+RollTable.create({ name: "Critical Injuries", results: rollresults, formula: "1d100" });
 ```
 
 # Create critical hits table
