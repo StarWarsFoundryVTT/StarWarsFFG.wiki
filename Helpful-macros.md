@@ -55,7 +55,7 @@ You can do the same as above, but for critical hits:
 /***********************************
  * DO NOT Modify values below here *
  ***********************************/
-let critdamagevalues = game.items.filter(item => item.type === "damage");
+let critdamagevalues = game.items.filter(item => item.type === "criticaldamage");
 
 let sorted = critdamagevalues.sort((a,b) => { return a.system.min < b.system.min ? -1 : a.system.min > b.system.min ? 1 : 0});
 
