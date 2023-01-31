@@ -67,13 +67,25 @@ RollTable.create({ name: "Critical Damage", results: rollresults, formula: "1d10
 # Roll Critical Injuries From a Table
 If you create a valid table with **non-compendium** critical injuries (described above), you can use this macro. Note that it requires both tables to contain the word "Critical" in order to have the dropdown display correctly. If using a different language or spelling, change the macro to reflect the correct table names.
 ```javascript
-//Make sure the critical tables are set up first: https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-Critical-Tables
+/*
+    Description: Roll for critical injury/damage
+    Author: Unknown
+    NOTE: Make sure the critical tables are set up first: https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-Critical-Tables
+    
+    Release Notes
+    v2 - 2023-01-31 - Updated for Foundry v10 compatability by Wrycu
+    v1 - <unknown> - Initial release
+*/
+
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
 const tables = game.tables.map(table => {
-    if (table.data.name.includes("Critical")) {
-        if (actor != null && ((token.actor.data.type === "vehicle" && table.data.name === "Critical Damage") || (token.actor.data.type === "character" && table.data.name === "Critical Injuries"))) {
-            return `<option value="${table.data._id}" selected>${table.data.name}</option>`;
+    if (table.name.includes("Critical")) {
+        if (actor != null && ((token.actor.type === "vehicle" && table.name === "Critical Damage") || (token.actor.type === "character" && table.name === "Critical Injuries"))) {
+            return `<option value="${table._id}" selected>${table.name}</option>`;
         } else {
-            return `<option value="${table.data._id}">${table.data.name}</option>`;
+            return `<option value="${table._id}">${table.name}</option>`;
         }
     }
 })
@@ -83,14 +95,14 @@ var durableRank = 0;
 
 //See if an actor is selected
 if (actor) {
-    if (token.actor.data.token.actorLink) {
+    if (token.actor.token.actorLink) {
         //Make sure we reference the real actor and not a copy of it
         var realActor = game.actors.get(actor.id);
         //Count the number of injuries the character already has
-        modifier = realActor.items.filter(item => item.data.type === "criticalinjury" || item.data.type === "criticaldamage").length * 10;
+        modifier = realActor.items.filter(item => item.type === "criticalinjury" || item.type === "criticaldamage").length * 10;
         //check to see if the character has the Durable talent
         console.log(realActor);
-        var durableTalent = realActor.data.data.talentList.filter(item => item.name.toLowerCase() === "durable");
+        var durableTalent = realActor.system.talentList.filter(item => item.name.toLowerCase() === "durable");
         //If the talent is found multiply it by 10 for the roll
         if (durableTalent.length > 0) {
             durableRank = durableTalent[0].rank * 10;
@@ -99,12 +111,12 @@ if (actor) {
     } else {
         var realActor = token.actor;
         //Count the number of injuries the token already has
-        modifier = token.actor.items.filter(item => item.data.type === "criticalinjury" || item.data.type === "criticaldamage").length * 10;
+        modifier = token.actor.items.filter(item => item.type === "criticalinjury" || item.type === "criticaldamage").length * 10;
         //check to see if the token has the Durable talent
-        var durableTalent = token.actor.items.filter(item => item.data.name.toLowerCase() === "durable");
+        var durableTalent = token.actor.items.filter(item => item.name.toLowerCase() === "durable");
         //If the talent is found multiply it by 10 for the roll
         if (durableTalent.length > 0) {
-            durableRank = durableTalent[0].data.data.ranks.current * 10;
+            durableRank = durableTalent[0].system.ranks.current * 10;
         }
     }
 }
@@ -149,13 +161,13 @@ let d = new Dialog({
                         }
 
                         var firstResult = value.results[0];
-                        var item = game.items.get(firstResult.data.resultId);
+                        var item = game.items.get(firstResult.documentId);
                         if (item != null) {
                             //Add injury to the selected chracter
                             realActor.createEmbeddedDocuments("Item", [item.toObject()]);
                             ChatMessage.create({
                                 speaker: { alias: realActor.name, token: realActor.id },
-                                content: item.data.data.description
+                                content: item.system.description
                             })
                         }
                     });
