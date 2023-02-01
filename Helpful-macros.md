@@ -267,20 +267,36 @@ let d = new Dialog({
 </details>
 
 # Auto-rename combat slots
+(this can be done automatically, without needing a macro, using the Enhancements module)
+
 1. Create the macro included below, *being careful to update the paths to your image files*
     * **BE SURE TO NAME THIS MACRO `COMBAT`**
 1. Install the [VTT Hook Macros](https://foundryvtt.com/packages/launchmacro/) module if it isn't already installed
 1. Create a journal entry called `Hook Macros` (this is case sensitive)
 1. Set the contents of the journal entry to `@Hook[renderCombatTracker] @Macro[Combat]`
 1. Your combat tracker will now auto-update names and icons
+<details>
+<summary>Code</summary>
 
 ```js
+/*
+    Description: Automatically renames combat slots to generic names
+    Author: Wrycu
+    
+    Release Notes
+    v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
+    v1 - <unknown> - Initial release
+*/
+
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
 const cmbt = game.combat;
 function hasPlayer(c) {
-  if (c._token?.data?.disposition === 1) {
+  if (c.token?.disposition === 1) {
     return { _id: c.id, img: "systems/starwarsffg/images/dice/starwars/lightside.png", name: "Friendly" };
   }
-  else if (c._token?.data?.disposition === 0) {
+  else if (c.token?.disposition === 0) {
     return { _id: c.id, img: "systems/starwarsffg/images/mod-all.png", name: "Neutral" };
   }
   else {
@@ -289,10 +305,11 @@ function hasPlayer(c) {
 
 }
 let updates = {};
-updates = cmbt.data.combatants.map(c => { return hasPlayer(c) });
+updates = cmbt.combatants.map(c => { return hasPlayer(c) });
 cmbt.updateEmbeddedDocuments("Combatant", updates);
 ```
 Note that you'll get a syntax error if you run the macro without an active combat.
+</details>
 
 # Add a boost die to next allied slot
 This macro can be used to add a reminder for using boost dice acquired via advantage in combat. Works for PCs and NPCs. Token disposition MUST be set.
