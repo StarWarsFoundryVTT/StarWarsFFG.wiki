@@ -204,7 +204,22 @@ Taken from https://github.com/saethone/SWFFGSMacros.
 >
 >I then randomized that number between about half to 1.25 of what you entered just to give it a little bit of randomness - but ensures it'll always end up as a whole number. It then multiplies that number by however many players you have, lets them know how many total credits they found, and how many credits that is per player in the chat.
 
+<details>
+<summary>Code</summary>
+
 ```javascript
+/*
+    Description: Generate a random number of credits
+    Author: Unknown
+    
+    Release Notes
+    v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
+    v1 - <unknown> - Initial release
+*/
+
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
 let d = new Dialog({
     title: "Random Credits",
     content:'<p>Enter a rough number of credits per player, and the total number of players</p><div>Credits: <input name="credits" class="credits" style="width:40%" type="text" value="25" data-dtype="String" /></div><div>Players: <input name="players" class="players" style="width:40%" type="text" value="4" data-dtype="String" /></div>',
@@ -249,6 +264,7 @@ let d = new Dialog({
  });
  d.render(true);
 ```
+</details>
 
 # Auto-rename combat slots
 1. Create the macro included below, *being careful to update the paths to your image files*
