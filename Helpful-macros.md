@@ -886,27 +886,37 @@ if(canvas.tokens.controlled.length != 1 ) {
 
 # Post-Encounter Strain Recovery
 Select a token.  Dialog will provide a choice between Cool and Discipline, rolling the selected one and applying successes and advantages to healing strain.
-```
-/*
-    Desc: Macro for post encounter strain recovery.  Select token,
-          execute, select Cool or Discipline, and click "Recover."
-          It should roll the pool and apply successes and advantages
-          to removing strain on the selected actor.  If there are
-          leftover advantages, it reports that in chat.  MANY MANY
-          THANKS to Blaze for helping me do the preview correctly.
-    Author: AdmiralDave
-    Date:   2022-08-30
-    Note: I've house ruled that Advantage can be spent to recover
-          strain during this post-encounter recovery, as nothing
-          in the description of the rule states that you can't and
-          every other roll in the game suggests using advantage
-          that way.  If you disagree, set advantage_heals_strain
-          below to false.
-*/
+<details>
+<summary>Code</summary>
 
+```js
+/*
+    Description: Macro for post encounter strain recovery.  Select token,
+        execute, select Cool or Discipline, and click "Recover."
+        It should roll the pool and apply successes and advantages
+        to removing strain on the selected actor.  If there are
+        leftover advantages, it reports that in chat.  MANY MANY
+        THANKS to Blaze for helping me do the preview correctly.
+    Author: AdmiralDave
+    NOTE: I've house ruled that Advantage can be spent to recover
+        strain during this post-encounter recovery, as nothing
+        in the description of the rule states that you can't and
+        every other roll in the game suggests using advantage
+        that way.  If you disagree, set advantage_heals_strain
+        below to false.
+    
+    Release Notes
+    v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
+    v1 - 2022-08-30 - Initial release
+*/
+/**********************
+ * Modify values here *
+ **********************/
 //set this to false if you don't want advantage to heal strain
 let advantage_heals_strain = true;
-
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
 main()
 
 async function main()
@@ -920,10 +930,10 @@ async function main()
 
     let using_actor = canvas.tokens.controlled[0].actor;
 
-    let current_strain = using_actor?.data?.data?.stats?.strain?.value;
+    let current_strain = using_actor?.system?.stats?.strain?.value;
     if (current_strain == null || current_strain == undefined || current_strain == 0)
     {
-        ui.notifications.error(`${using_actor.data.name} has no ${qlocal("SWFFG.Strain")} to heal`);
+        ui.notifications.error(`${using_actor.name} has no ${qlocal("SWFFG.Strain")} to heal`);
         return;
     }
 
@@ -932,7 +942,7 @@ async function main()
 
 function update_strain(using_actor, new_strain)
 {
-    using_actor.update({ "data.stats.strain.value": new_strain });
+    using_actor.update({ "system.stats.strain.value": new_strain });
 }
 
 function show_strain_recovery_popup(using_actor, current_strain)
@@ -944,13 +954,13 @@ function show_strain_recovery_popup(using_actor, current_strain)
 
     if (cool_skill == null || cool_skill == undefined)
     {
-        ui.notifications.error(`${using_actor.data.name} is missing ${qlocal("SWFFG.SkillsNameCool")} skill object`);
+        ui.notifications.error(`${using_actor.name} is missing ${qlocal("SWFFG.SkillsNameCool")} skill object`);
         return;
     }
 
     if (discipline_skill == null || discipline_skill == undefined)
     {
-        ui.notifications.error(`${using_actor.data.name} is missing ${qlocal("SWFFG.SkillsNameDiscipline")} skill object`);
+        ui.notifications.error(`${using_actor.name} is missing ${qlocal("SWFFG.SkillsNameDiscipline")} skill object`);
         return;
     }
 
@@ -958,7 +968,7 @@ function show_strain_recovery_popup(using_actor, current_strain)
     if (cool_char == null || cool_char == undefined)
     {
         let local_char = qlocal(`SWFFG.Characteristic${cool_skill.characteristic}`);
-        ui.notifications.error(`${using_actor.data.name} is missing ${local_char} characteristic object`);
+        ui.notifications.error(`${using_actor.name} is missing ${local_char} characteristic object`);
         return;
     }
 
@@ -966,7 +976,7 @@ function show_strain_recovery_popup(using_actor, current_strain)
     if (discipline_char == null || discipline_char == undefined)
     {
         let local_char = qlocal(`SWFFG.${discipline_skill.characteristic}`)
-        ui.notifications.error(`${using_actor.data.name} is missing ${local_char} characteristic object`);
+        ui.notifications.error(`${using_actor.name} is missing ${local_char} characteristic object`);
         return;
     }
 
@@ -1107,13 +1117,13 @@ function qlocal(key)
 //get a given skill from the actor
 function get_skill(using_actor, skill_name)
 {
-    return using_actor?.data?.data?.skills[skill_name];
+    return using_actor?.system?.skills[skill_name];
 }
 
 //get the paired characterstic for a skill from the actor
 function get_characteristic(using_actor, skill_obj)
 {
-    return using_actor?.data?.data?.characteristics[skill_obj.characteristic];
+    return using_actor?.system?.characteristics[skill_obj.characteristic];
 }
 
 function is_skill_better(first_pool, second_pool)
@@ -1130,6 +1140,7 @@ function is_skill_better(first_pool, second_pool)
     return false;
 }
 ```
+</details>
 
 # Deal Damage to Target
 (V9) This is a GM only macro due to the need to update the target. Select the token that did the attack. Target the one hit by the attack. Use the macro and it will apply wounds or strain accounting for soak, pierce, breach and stun damage. 
