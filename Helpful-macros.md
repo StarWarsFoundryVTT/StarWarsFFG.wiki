@@ -1,19 +1,3 @@
-##### Table of Contents
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#create-critical-injuries-tables>Create critical injuries table
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#create-critical-hits-table>Create critical hits table
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#roll-critical-injuries-from-a-table>roll-critical-injuries-from-a-table
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#generate-random-number-of-credits-for-players>Generate credit amount for players
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#auto-rename-combat-slots>Auto-rename combat slots
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-die-to-next-allied-slot>Add a boost die to next allied slot
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/helpful-macros#add-a-boost-or-setback-die-to-targeted-actor>Add a boost or setback die to targeted actor
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#set-the-token-default-status-bars>Set the token default status bars
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros#identify-tokens-on-canvas-that-has-adversary-talent-or-defence>Identify tokens on canvas that has Adversary talent
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#remove-items-from-an-actor>Remove items from Actor</a>
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#genesys-talent-pyramid>Genesys Talent Pyramid</a>
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#post-encounter-strain-recovery>Post-Encounter Strain Recovery</a>
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-macros/#deal-damage-to-target>Deal Damage to Target</a>
-
-
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
 Once you've created the critical injury items, you can create a rollable table using this Macro.
