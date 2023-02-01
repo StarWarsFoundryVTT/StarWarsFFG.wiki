@@ -697,6 +697,10 @@ if (my_actor.length === 0) {
 
 # Genesys Talent Pyramid
 Talents need to be dragged onto the sheet once and only change the rank (not the tier) if purchasing more. Then select a character and use the macro and it will display a pyramid in a window.
+
+<details>
+<summary>Code</summary>
+
 ```javascript
 /* 
 Author: Rysarian
@@ -878,6 +882,7 @@ if(canvas.tokens.controlled.length != 1 ) {
     main();
 }
 ```
+</details>
 
 # Post-Encounter Strain Recovery
 Select a token.  Dialog will provide a choice between Cool and Discipline, rolling the selected one and applying successes and advantages to healing strain.
