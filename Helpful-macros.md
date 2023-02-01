@@ -267,7 +267,11 @@ let d = new Dialog({
 </details>
 
 # Auto-rename combat slots
+
 (this can be done automatically, without needing a macro, using the Enhancements module)
+
+<details>
+<summary>Code</summary>
 
 1. Create the macro included below, *being careful to update the paths to your image files*
     * **BE SURE TO NAME THIS MACRO `COMBAT`**
@@ -275,8 +279,6 @@ let d = new Dialog({
 1. Create a journal entry called `Hook Macros` (this is case sensitive)
 1. Set the contents of the journal entry to `@Hook[renderCombatTracker] @Macro[Combat]`
 1. Your combat tracker will now auto-update names and icons
-<details>
-<summary>Code</summary>
 
 ```js
 /*
