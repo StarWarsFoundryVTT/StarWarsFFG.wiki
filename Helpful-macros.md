@@ -394,19 +394,26 @@ else {
 
 # Add a boost or setback die to targeted actor
 The following macro can be used (by the GM or players) to set a boost or setback die status effect on the token targeted by them.
-```javascript
-/* add a boost or setback die targeted actor */
 
-/* 
+<details>
+<summary>Code</summary>
+
+```javascript
+/*
     Description: Adds a boost or setback die targeted actor
     Author: Wrycu
-    Date: 2021-01-09
     NOTE: This macro requires some configuration; see below
     NOTE: This macro requires an active target from the user running it
-    TODO: Detect if StatusIcons is active and increment if it is
+    
+    Release Notes
+    v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
+    v1 - 2021-01-09 - Initial release
 */
 
-/* CONFIGURE ME */
+
+/**********************
+ * Modify values here *
+ **********************/
 // select the base directory to your images (MUST CONTAIN TRAILING SLASH)
 var base_path = "icons/svg/";
 // select your image names
@@ -414,13 +421,12 @@ var images = {
     boost: "skull.svg",
     setback: "unconscious.svg"
 }
-/* DO NOT EDIT BELOW HERE UNLESS YOU KNOW WHAT YOU'RE DOING */
-
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
 function set_token_status(path) {
     game.user.targets.values().next()['value'].toggleEffect(path);
 }
-
-var selection = "boost";
 
 /* dialog stuff */
 let d = new Dialog({
@@ -452,6 +458,7 @@ let d = new Dialog({
 });
 d.render(true);
 ```
+</details>
 
 
 # Set the token default status bars
