@@ -17,6 +17,10 @@
 # Create critical injuries table
 **Note that this requires creating (or importing) *non-compendium* `Critical Injury` items manually, with valid min/max values**
 Once you've created the critical injury items, you can create a rollable table using this Macro.
+
+<details>
+<summary>Code</summary>
+
 ```javascript
 /*
     Description: Create a roll table for critical injuries from all critical injury items in the world
@@ -38,10 +42,14 @@ let rollresults = sorted.map(item => { return { type: 1, img: item.img, collecti
 
 RollTable.create({ name: "Critical Injuries", results: rollresults, formula: "1d100" });
 ```
+</details>
 
 # Create critical hits table
 
 You can do the same as above, but for critical hits:
+<details>
+<summary>Code</summary>
+
 ```javascript
 /*
     Description: Create a roll table for critical damage from all critical damage items in the world
@@ -63,9 +71,13 @@ let rollresults = sorted.map(item => { return { type: 1, img: item.img, collecti
 
 RollTable.create({ name: "Critical Damage", results: rollresults, formula: "1d100" });
 ```
+</details>
 
 # Roll Critical Injuries From a Table
 If you create a valid table with **non-compendium** critical injuries (described above), you can use this macro. Note that it requires both tables to contain the word "Critical" in order to have the dropdown display correctly. If using a different language or spelling, change the macro to reflect the correct table names.
+<details>
+<summary>Code & Details</summary>
+
 ```javascript
 /*
     Description: Roll for critical injury/damage
@@ -197,6 +209,8 @@ And the result should look like this:
 As long as a token was selected, the Critical Injury or Critical Damage should have been automatically applied. If a token was not selected, the resulting injury can be dragged onto the character sheet to apply it:
 
 ![](https://i.imgur.com/dj9Rnsz.png)
+
+</details>
 
 # Generate random number of credits for players
 
