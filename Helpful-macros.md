@@ -315,6 +315,12 @@ Note that you'll get a syntax error if you run the macro without an active comba
 
 # Add a boost die to next allied slot
 This macro can be used to add a reminder for using boost dice acquired via advantage in combat. Works for PCs and NPCs. Token disposition MUST be set.
+
+**NOTE THAT THIS MACRO DOES NOT WORK BEYOND FOUNDRY `0.8.6` AS `TURN ALERT` HAS NOT BEEN UPDATED SINCE THEN**
+
+<details>
+<summary>Code</summary>
+
 ```javascript
 /* 
     Description: Adds a boost die reminder to the next initiative slot with the same disposition as the current slot (e.g. adds a reminder for the next PC slot)
@@ -384,6 +390,7 @@ else {
     }
 }
 ```
+</details>
 
 # Add a boost or setback die to targeted actor
 The following macro can be used (by the GM or players) to set a boost or setback die status effect on the token targeted by them.
