@@ -464,23 +464,56 @@ d.render(true);
 # Set the token default status bars
 The following macro is to be used by the GM to set the default values for the bars on all the actors.
 
-```javascript
-// This will set up the configuration for the Actors' tokens
-// Initial development by Aljovin
-//
-//
-// By design this will set the following:
-// Minion: Top bar : quantity, bottom bar: stats.wounds
-// characters: top bar : stats.strain, bottom bar : stats.wounds
-// vehicules: top bar : stats.systemStrain, bottom bar : stats.hullTrauma
-// The display will be "Always for Owner"
-// 
-// Execute this macro before adding actors to the scene, it will update every actors at once
-// 
-// Release Notes
-// Version 1.0 - Initial version
+<details>
+<summary>Code</summary>
 
-let applyChanges = false;
+```javascript
+/*
+    Description: This will set up the configuration for the Actors' tokens
+    Author: Aljovin
+    NOTE: Execute this macro before adding actors to the scene, it will update every actors at once
+    NOTE: By design this will set the following:
+        Minion: Top bar : quantity, bottom bar: stats.wounds
+        Characters: top bar : stats.strain, bottom bar : stats.wounds
+        vehicules: top bar : stats.systemStrain, bottom bar : stats.hullTrauma
+    NOTE: The display will be "Always for Owner"
+    
+    Release Notes
+    v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
+    v1 - <unknown> - Initial release
+*/
+
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
+function applyChanges() {
+    for ( let actor of game.actors ) {
+        console.log("updating " + actor.name);
+        // Update Token
+        switch (actor.type) {
+            case "minion":
+                console.log("minion");
+                actor.prototypeToken.bar1.attribute = "quantity";
+                actor.prototypeToken.bar2.attribute = "stats.wounds";
+                actor.prototypeToken.displayBars = 40;
+                break;
+            case "character":
+                console.log("character");
+                actor.prototypeToken.bar1.attribute = "stats.strain";
+                actor.prototypeToken.bar2.attribute = "stats.wounds";
+                actor.prototypeToken.displayBars = 40;
+                break;
+            case "vehicle":
+                console.log("vehicle");
+                actor.prototypeToken.bar1.attribute = "stats.systemStrain";
+                actor.prototypeToken.bar2.attribute = "stats.hullTrauma";
+                actor.prototypeToken.displayBars = 40;
+                break;
+            default:
+        }
+    }
+}
+
 new Dialog({
   title: `Standardize token Stats Bars`,
   content: `
@@ -496,7 +529,9 @@ new Dialog({
     yes: {
       icon: "<i class='fas fa-check'></i>",
       label: `Apply Changes`,
-      callback: () => applyChanges = true
+      callback: (html) => {
+        applyChanges()
+      }
     },
     no: {
       icon: "<i class='fas fa-times'></i>",
@@ -504,42 +539,9 @@ new Dialog({
     },
   },
   default: "yes",
-  close: html => {
-    if (applyChanges) {
-      for ( let actor of game.actors ) {
-        console.log("updating " + actor.data.name);
-        let token = actor.data.token;
-        
-        // Update Token
-        switch (actor.data.type) {
-          case "minion":
-            console.log("minion");
-            actor.data.token.bar1.attribute = "quantity";
-            actor.data.token.bar2.attribute = "stats.wounds";
-            actor.data.token.displayBars = 40;
-            break;
-          case "character":
-            console.log("character");
-            actor.data.token.bar1.attribute = "stats.strain";
-            actor.data.token.bar2.attribute = "stats.wounds";
-            actor.data.token.displayBars = 40;
-            break;
-          case "vehicle":
-            console.log("vehicle");
-            actor.data.token.bar1.attribute = "stats.systemStrain";
-            actor.data.token.bar2.attribute = "stats.hullTrauma";
-            actor.data.token.displayBars = 40;
-            break;
-          default:
-
-        }
-        
-      }
-      console.log("This will always be logged: Tokens updated");
-    }
-  }
 }).render(true);
 ```
+</details>
 # Identify Tokens on Canvas that has Adversary talent or Defence
 This is to be used to identify the tokens that have the Adversary Talent and Defence and their ranks.
 ```javascript
