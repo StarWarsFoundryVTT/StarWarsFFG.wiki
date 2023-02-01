@@ -653,15 +653,21 @@ if (canvas.tokens.objects.children.length === 0) {
 
 # Remove items from an actor
 The following macro can be used by the GM to remove items from an actor. Handy for items which aren't rendered in the inventory, such as utility arms.
+
+<details>
+<summary>Code</summary>
+
 ```javascript
 /*
     Description: Remove all instances of an item from an actor
     Author: Wrycu
-    Date: 2021-05-31
     NOTE: This MUST be run as GM
     NOTE: You MUST configure the values below
+    
+    Release Notes
+    v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
+    v1 - 2021-05-31 - Initial release
 */
-
 /**********************
  * Modify values here *
  **********************/
@@ -670,24 +676,24 @@ let item_name = "Utility Arm";
 /***********************************
  * DO NOT Modify values below here *
  ***********************************/
-
 let my_actor = game.actors.filter(actor => actor.name === actor_name);
 if (my_actor.length === 0) {
     ui.notifications.warn("Unable to find actor");
 } else {
     my_actor = my_actor[0];
-    let item = my_actor.data.items.filter(item => item.name === item_name);
+    let item = my_actor.items.filter(item => item.name === item_name);
     if (item.length === 0) {
         ui.notifications.warn("Unable to find item");
     } else {
         ui.notifications.info("Found " + item.length + " instances of item; removing");
         for (var x=0; x < item.length; x++) {
             let item_id = item[x]._id;
-            my_actor.deleteEmbeddedEntity("OwnedItem", item_id);
+            my_actor.deleteEmbeddedDocuments("Item", [item_id]);
         }
     }
 }
 ```
+</details>
 
 # Genesys Talent Pyramid
 Talents need to be dragged onto the sheet once and only change the rank (not the tier) if purchasing more. Then select a character and use the macro and it will display a pyramid in a window.
