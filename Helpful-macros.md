@@ -542,6 +542,7 @@ new Dialog({
 }).render(true);
 ```
 </details>
+
 # Identify Tokens on Canvas that has Adversary talent or Defence
 This is to be used to identify the tokens that have the Adversary Talent and Defence and their ranks.
 ```javascript
