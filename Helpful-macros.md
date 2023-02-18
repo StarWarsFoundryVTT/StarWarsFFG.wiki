@@ -69,8 +69,9 @@ If you create a valid table with **non-compendium** critical injuries (described
     NOTE: Make sure the critical tables are set up first: https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-Critical-Tables
     
     Release Notes
-    v2 - 2023-01-31 - Updated for Foundry v10 compatability by Wrycu
-    v1 - <unknown> - Initial release
+    v2.1 - 2023-02-17 - Adjusted linked tokens by Rysarian
+    v2.0 - 2023-01-31 - Updated for Foundry v10 compatability by Wrycu
+    v1.0 - <unknown> - Initial release
 */
 
 /***********************************
@@ -91,14 +92,13 @@ var durableRank = 0;
 
 //See if an actor is selected
 if (actor) {
-    if (token.actor.token.actorLink) {
+    if (token.document.actorLink) {
         //Make sure we reference the real actor and not a copy of it
         var realActor = game.actors.get(actor.id);
         //Count the number of injuries the character already has
         modifier = realActor.items.filter(item => item.type === "criticalinjury" || item.type === "criticaldamage").length * 10;
         //check to see if the character has the Durable talent
-        console.log(realActor);
-        var durableTalent = realActor.system.talentList.filter(item => item.name.toLowerCase() === "durable");
+        var durableTalent = realActor.talentList.filter(item => item.name.toLowerCase() === "durable");
         //If the talent is found multiply it by 10 for the roll
         if (durableTalent.length > 0) {
             durableRank = durableTalent[0].rank * 10;
