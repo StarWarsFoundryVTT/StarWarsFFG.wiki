@@ -479,6 +479,7 @@ The following macro is to be used by the GM to set the default values for the ba
     NOTE: The display will be "Always for Owner"
     
     Release Notes
+    v3 - 2023-03-11 - Updated to fix bug with changes not actually updating the actors by LostestLocke
     v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
     v1 - <unknown> - Initial release
 */
@@ -486,28 +487,34 @@ The following macro is to be used by the GM to set the default values for the ba
 /***********************************
  * DO NOT Modify values below here *
  ***********************************/
-function applyChanges() {
+async function applyChanges() {
     for ( let actor of game.actors ) {
         console.log("updating " + actor.name);
         // Update Token
         switch (actor.type) {
             case "minion":
                 console.log("minion");
-                actor.prototypeToken.bar1.attribute = "quantity";
-                actor.prototypeToken.bar2.attribute = "stats.wounds";
-                actor.prototypeToken.displayBars = 40;
+                await actor.update({
+                "prototypeToken.bar1.attribute": "quantity",
+                "prototypeToken.bar2.attribute": "stats.wounds",
+                "prototypeToken.displayBars": 40
+                });
                 break;
             case "character":
                 console.log("character");
-                actor.prototypeToken.bar1.attribute = "stats.strain";
-                actor.prototypeToken.bar2.attribute = "stats.wounds";
-                actor.prototypeToken.displayBars = 40;
+                await actor.update({
+                "prototypeToken.bar1.attribute": "stats.strain",
+                "prototypeToken.bar2.attribute": "stats.wounds",
+                "prototypeToken.displayBars": 40
+                });
                 break;
             case "vehicle":
                 console.log("vehicle");
-                actor.prototypeToken.bar1.attribute = "stats.systemStrain";
-                actor.prototypeToken.bar2.attribute = "stats.hullTrauma";
-                actor.prototypeToken.displayBars = 40;
+                await actor.update({
+                "prototypeToken.bar1.attribute": "stats.strain",
+                "prototypeToken.bar2.attribute": "stats.wounds",
+                "prototypeToken.displayBars": 40
+                });
                 break;
             default:
         }
@@ -539,7 +546,7 @@ new Dialog({
     },
   },
   default: "yes",
-}).render(true);
+}).render(true)
 ```
 </details>
 
