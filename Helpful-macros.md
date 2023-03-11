@@ -1154,6 +1154,7 @@ This is a GM only macro due to the need to update the target. Select the token t
     Author: Rysarian
     
     Release Notes
+    v3 - 2023-03-11 - Updated to account for non-integer values for wounds or strain on the token sheet by LostestLocke
     v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
     v1 - <unknown> - Initial release
 */
