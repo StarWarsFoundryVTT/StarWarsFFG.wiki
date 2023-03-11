@@ -1175,8 +1175,8 @@ async function main() {
             if (targets.size > 0) {
                 let targetToken = await canvas.tokens.get(targets.ids[0]);
                 let soak = parseInt(targetToken.actor.system.stats.soak.value);
-                let oldWounds = parseInt(targetToken.actor.system.stats.wounds.value);
-                let oldStrain = parseInt(targetToken.actor.system.stats.strain.value);
+                let oldWounds = Number.isInteger(parseInt(targetToken.actor.system.stats.wounds.value)) ? parseInt(targetToken.actor.system.stats.wounds.value) : 0;
+                let oldStrain = Number.isInteger(parseInt(targetToken.actor.system.stats.strain.value)) ? parseInt(targetToken.actor.system.stats.strain.value) : 0;
                 let pierce = 0, breach = 0;
                 console.log(weapon)
 
