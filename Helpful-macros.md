@@ -1161,6 +1161,7 @@ This is a GM only macro due to the need to update the target. Select the token t
     Author: Rysarian
     
     Release Notes
+    v4 - 2023-05-11 - Adjust Breach, Pierce and Stun Damage detection for current OggDude data; replace failing _roll property access with rolls[0]; adjust breach and pierce rank access for Foundry v10 by FloSchwalm
     v3 - 2023-03-11 - Updated to account for non-integer values for wounds or strain on the token sheet by LostestLocke
     v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
     v1 - <unknown> - Initial release
@@ -1178,7 +1179,7 @@ async function main() {
         let message = result[messageNum];
         let weapon = message.rolls[0].data;
 
-        if (message._roll.ffg.success > 0) {
+        if (message.rolls[0].ffg.success > 0) {
             let targets = message.user.targets;
             if (targets.size > 0) {
                 let targetToken = await canvas.tokens.get(targets.ids[0]);
@@ -1188,21 +1189,21 @@ async function main() {
                 let pierce = 0, breach = 0;
                 console.log(weapon)
 
-                let pierceList = await weapon.system.itemmodifier.filter(w => w.name.toLowerCase() === "pierce");
-                let breachList = await weapon.system.itemmodifier.filter(w => w.name.toLowerCase() === "breach");
-                let isStrain = await weapon.system.itemmodifier.filter(w => w.name.toLowerCase() === "stun damage");
+                let pierceList = await weapon.system.itemmodifier.filter(w => w.name.toLowerCase().startsWith("pierce"));
+                let breachList = await weapon.system.itemmodifier.filter(w => w.name.toLowerCase().startsWith("breach"));
+                let isStrain = await weapon.system.itemmodifier.filter(w => w.name.toLowerCase().startsWith("stun damage"));
 
                 if (pierceList.length > 0) {
-                    pierce = pierceList[0].rank;
+                    pierce = pierceList[0].system.rank;
                 }
                 if (breachList.length > 0) {
-                    breach = breachList[0].rank * 10;
+                    breach = breachList[0].system.rank * 10;
                 }
 
                 let leftoverSoak = (soak - (pierce + breach));
                 leftoverSoak = (leftoverSoak < 0) ? 0 : leftoverSoak;
                 let baseDamage = (weapon.system.damage?.adjusted) ? weapon.system.damage.adjusted : weapon.system.damage.value;
-                let extraDamage = parseInt(message._roll.ffg.success);
+                let extraDamage = parseInt(message.rolls[0].ffg.success);
                 let totalDamage = parseInt(baseDamage + extraDamage);
                 let damageTaken = 0;
                 let damageType = "";
