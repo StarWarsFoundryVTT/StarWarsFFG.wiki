@@ -8,6 +8,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-change-the-default-skill-list>How do I change the default skill list?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-manage-minion-groups-as-vehicles-eg-a-group-of-tie-fighters>How do I manage minion groups as vehicles, e.g. a group of TIE fighters?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#help-items-dont-have-special-qualities-linked-anymore>Help! Items don't have special qualities linked anymore
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#can-i-add-more-crew-roles-for-vehicles>Can I add more crew roles for vehicles?
 
 # Why can't I set species, specialization, or career?
 These are drag-and drop fields - you don't type anything. Instead, you must drag e.g. a species which has already been created onto the character sheet.
@@ -111,3 +112,6 @@ You need to import item qualities at the same time as weapons, gear, and armor (
 
 # Is there an Oggdude Dataset with all the information filled in that I can import?
 Detailed information about Items, Careers, Species, etc. is the IP of Asmodee (parent company of Fantasy Flight Games and Edge Studios), and there exist no license or permission to distribute this content. As such, distribution of any full dataset such as that would be illegal and against the Foundry TOS. Please do not ask for, provide, or discuss such information on the Foundry discord or on this Github.
+
+# Can I add more crew roles for vehicles?
+In the settings, under the Star Wars FFG section, there is a 'Configure Crew Roles' button that allows adding and managing the crew roles.
