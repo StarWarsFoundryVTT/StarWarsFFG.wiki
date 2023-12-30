@@ -1161,6 +1161,7 @@ This is a GM only macro due to the need to update the target. Select the token t
     Author: Rysarian
     
     Release Notes
+    v5 - 2023-12-30 - Prevent healing target if soak is greater than damage
     v4 - 2023-05-11 - Adjust Breach, Pierce and Stun Damage detection for current OggDude data; replace failing _roll property access with rolls[0]; adjust breach and pierce rank access for Foundry v10 by FloSchwalm
     v3 - 2023-03-11 - Updated to account for non-integer values for wounds or strain on the token sheet by LostestLocke
     v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
@@ -1216,7 +1217,7 @@ async function main() {
                 }
 
                 
-                await targetToken.actor.update({[damageType]: parseInt(damageTaken)});
+                await targetToken.actor.update({[damageType]: Math.max(0, parseInt(damageTaken))});
 
             } else {
                 ui.notifications.info("No tokens targeted.");
