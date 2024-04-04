@@ -20,7 +20,7 @@ You may still grant yourself everything by simply checking the box - this does n
 
 # For GMs
 ## XP Spending!
-Players can now spend XP! Please ensure careers have specializations and signature abilities associated with them by re-running the import or dragging-and dropping them onto the career sheet.
+Players can now spend XP! Please ensure careers have specializations and signature abilities associated with them by re-running the import or dragging-and dropping them onto the career sheet. Granting XP (via the group manager) will populate in the XP log, so consider using that if you don't currently.
 
 ![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/1f91d971-f558-49d2-9472-a3fafa6578c1)
 
