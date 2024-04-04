@@ -1,5 +1,31 @@
-This page describes new functionality and workflow changes in v1.809
+This page describes new functionality and workflow changes in (the currently unreleased) v1.809
 
 # For Players
+## XP Spending!
+You can now spend XP from your character sheet. Doing so will deduct XP costs and will add spent XP to a log. XP grants (via the group manager) are also included in the log.
+
+To open the log, scroll down in the sheet and click the notepad.
+
+![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/967a14b2-a0de-444d-a9f2-6d83015bd274)
+
+![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/1df1568d-3cf8-4370-b51e-61c2004a4a5c)
+
+
+- To buy a skill rank, right click and select "Purchase Skill Rank."
+- To buy a new specialization, force power, or signature ability, click appropriate label on your character sheet (e.g. the orange box above), and select the item you wish to buy
+- To purchase talents or upgrades within specializations, force powers, or signature abilities, right click the talent/upgrade and click "purchase"
+
+You may still grant yourself everything by simply checking the box - this does not cost XP and does not get added to the XP log.
+
 
 # For GMs
+## XP Spending!
+Players can now spend XP! Please ensure careers have specializations and signature abilities associated with them by re-running the import or dragging-and dropping them onto the career sheet.
+
+![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/1f91d971-f558-49d2-9472-a3fafa6578c1)
+
+## Importer Improvements!
+The OggDude importer has the following changes:
+* It associates specializations and signature abilities with their relevant careers
+* It populates force power required force rating and base power cost
+* It populates signature ability base power cost
