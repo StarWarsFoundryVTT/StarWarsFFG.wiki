@@ -8,9 +8,6 @@ To open the log, scroll down in the sheet and click the notepad.
 
 ![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/967a14b2-a0de-444d-a9f2-6d83015bd274)
 
-![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/1df1568d-3cf8-4370-b51e-61c2004a4a5c)
-
-
 - To buy a skill rank, right click and select "Purchase Skill Rank."
 - To buy a new specialization, force power, or signature ability, click appropriate label on your character sheet (e.g. the orange box above), and select the item you wish to buy
 - To purchase talents or upgrades within specializations, force powers, or signature abilities, right click the talent/upgrade and click "purchase"
