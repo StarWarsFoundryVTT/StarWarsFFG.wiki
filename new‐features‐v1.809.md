@@ -22,7 +22,8 @@ Players can now spend XP! Please ensure careers have specializations and signatu
 ![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/1f91d971-f558-49d2-9472-a3fafa6578c1)
 
 ## Importer Improvements!
-The OggDude importer has the following changes:
+You may want to reimport your data.  The OggDude importer has the following changes:
 * It associates specializations and signature abilities with their relevant careers
 * It populates force power required force rating and base power cost
 * It populates signature ability base power cost
+* It populates species with talents
