@@ -1,6 +1,6 @@
 ##### Table of Contents
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#why-cant-i-set-species-specialization-or-career>Why can't I set species, specialization, or career?
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-use-the-dev-branch>How do I use the dev branch?
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-use-the-latest-build>How do I use the latest build?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-manually-roll-dice>How do I manually roll dice?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-include-dice-symbols-in-journals>How do I include dice symbols in journals?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-does-initiative-work>How does Initiative work?  It's supposed to say PC or NPC slot!
@@ -13,24 +13,19 @@
 # Why can't I set species, specialization, or career?
 These are drag-and drop fields - you don't type anything. Instead, you must drag e.g. a species which has already been created onto the character sheet.
 
-# How do I use the dev branch?
-The Dev Branch requires 0.7.x version of Foundry (currently in Alpha Release as on 9/28/2020)
+# How do I use the latest build?
 
 WARNING!! This Foundry release is/can be unstable, most if not all modules may not be supported, you're on your own essentially.  You use it at your own risk!
 
 1.  BACKUP any worlds you want to be able to still use on the stable version of Foundry
-2.  If you have not updated Foundry to 0.7.x, do so now.
-3.  Go to the git hub page and switch the branch from `master` to `dev`
-4.  Click the green `Code` button and select `Download zip`
-5.  Unzip the zip file and copy the contents from the `StarWarsFFG-dev` into the Foundry user data folder `/Data/systems/starwarsffg`
+2.  Go to the git hub page and click the green `Code` button and select `Download zip`
+3.  Unzip the zip file and copy the contents from the `StarWarsFFG-dev` into the Foundry user data folder `/Data/systems/starwarsffg`
 
 You are now ready to embark on the dangerous journey of living on the edge with the latest development code.
 
 NOTE!  This WILL break, it is NOT recommended to use this version in your regular gaming sessions.  
 
-There are usually fixes every 1-3 days, so to get the updated dev branch code follow the same steps.
-
-If you need additional help install the dev branch, see this video [https://www.youtube.com/watch?v=1zVldcdQAF4](https://www.youtube.com/watch?v=1zVldcdQAF4) or ask in the Foundry Discord, starwars-ffg channel.
+(Likely outdated, but might be helpful: If you need additional help install the dev branch, see this video [https://www.youtube.com/watch?v=1zVldcdQAF4](https://www.youtube.com/watch?v=1zVldcdQAF4) or ask in the Foundry Discord, starwars-ffg channel.)
 
 
 # How do I manually roll dice?
