@@ -19,7 +19,7 @@ WARNING!! This Foundry release is/can be unstable, most if not all modules may n
 
 1.  BACKUP any worlds you want to be able to still use on the stable version of Foundry
 2.  Go to the git hub page and click the green `Code` button and select `Download zip`
-3.  Unzip the zip file and copy the contents from the `StarWarsFFG-dev` into the Foundry user data folder `/Data/systems/starwarsffg`
+3.  Unzip the zip file and copy the contents from the `StarWarsFFG` into the Foundry user data folder `/Data/systems/starwarsffg`
 
 You are now ready to embark on the dangerous journey of living on the edge with the latest development code.
 
