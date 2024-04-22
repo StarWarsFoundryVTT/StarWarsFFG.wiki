@@ -27,6 +27,7 @@ You may want to reimport your data.  The OggDude importer has the following chan
 * It populates force power required force rating and base power cost
 * It populates signature ability base power cost
 * It populates species with talents
+* Rivals and Nemesis are now imported with the new actor types
 * Numerous bugfixes - see the changelog for more detail
     * Major points include: ship attachments actually being imported as ship attachments and previously-blank mods on items being properly imported
 
