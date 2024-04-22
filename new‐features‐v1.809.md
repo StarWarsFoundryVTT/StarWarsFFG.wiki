@@ -28,3 +28,6 @@ You may want to reimport your data.  The OggDude importer has the following chan
 * It populates signature ability base power cost
 * It populates species with talents
 * Numerous bugfixes - see the changelog for more detail
+    * Major points include: ship attachments actually being imported as ship attachments and previously-blank mods on items being properly imported
+
+Overall, I have tried to approach the OggDude importer with the philosophy that you should be able to re-import data at any time _without causing issues_, and I believe that this has been met in 1.809.
