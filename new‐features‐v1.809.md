@@ -11,6 +11,7 @@ To open the log, scroll down in the sheet and click the notepad.
 - To buy a skill rank, right click and select "Purchase Skill Rank."
 - To buy a new specialization, force power, or signature ability, click appropriate label on your character sheet (e.g. the orange box above), and select the item you wish to buy
 - To purchase talents or upgrades within specializations, force powers, or signature abilities, right click the talent/upgrade and click "purchase"
+- To purchase talents directly, navigate to the "talents" tab and click the "talents" header
 
 You may still grant yourself everything by simply checking the box - this does not cost XP and does not get added to the XP log.
 
