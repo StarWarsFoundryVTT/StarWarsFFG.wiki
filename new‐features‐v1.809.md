@@ -22,6 +22,13 @@ Players can now spend XP! Please ensure careers have specializations and signatu
 
 ![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/1f91d971-f558-49d2-9472-a3fafa6578c1)
 
+Note that ([due to a bug I thought I squashed but did not](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1449)) some items in careers may appear red:
+
+![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/b8cae09d-8693-4c05-855a-e4b9ac73fdbc)
+
+This indicates that the linked item cannot be located in the game world. To correct this, click the X to de-link and drag-and-drop the item onto the sheet. **Not fixing links will result in a failure to spend XP for those linked items,** though XP will not be erroneously deducted.
+
+
 ## Importer Improvements!
 You may want to reimport your data.  The OggDude importer has the following changes:
 * It associates specializations and signature abilities with their relevant careers
