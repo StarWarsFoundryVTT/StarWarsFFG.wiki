@@ -26,7 +26,7 @@ Note that ([due to a bug I thought I squashed but did not](https://github.com/St
 
 ![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/b8cae09d-8693-4c05-855a-e4b9ac73fdbc)
 
-This indicates that the linked item cannot be located in the game world. To correct this, click the X to de-link and drag-and-drop the item onto the sheet. **Not fixing links will result in a failure to spend XP for those linked items,** though XP will not be erroneously deducted.
+This indicates that the linked item cannot be located in the game world. To correct this, click the X to de-link and drag-and-drop the item onto the sheet or delete your compendiums and re-import. **Not fixing links will result in a failure to spend XP for those linked items,** though XP will not be erroneously deducted.
 
 
 ## Importer Improvements!
@@ -39,4 +39,4 @@ You may want to reimport your data.  The OggDude importer has the following chan
 * Numerous bugfixes - see the changelog for more detail
     * Major points include: ship attachments actually being imported as ship attachments and previously-blank mods on items being properly imported
 
-Overall, I have tried to approach the OggDude importer with the philosophy that you should be able to re-import data at any time _without causing issues_, and I believe that this has been met in 1.809.
+Overall, I have tried to approach the OggDude importer with the philosophy that you should be able to re-import data at any time _without causing issues_, and ~I believe that this has been met in 1.809~ this hasn't been met in 1.809 but it doesn't break anything to reimport so hooray?.
