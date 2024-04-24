@@ -20,6 +20,8 @@ You may still grant yourself everything by simply checking the box - this does n
 ## XP Spending!
 Players can now spend XP! Please ensure careers have specializations and signature abilities associated with them by re-running the import or dragging-and dropping them onto the career sheet. Granting XP (via the group manager) will populate in the XP log, so consider using that if you don't currently - especially since you can now provide reason(s) for the granted XP, which also show up in the log.
 
+Specializations, signature abilities, and force powers are populated from the compendiums listed in the game settings. By default, it is set to the default OggDude importer compendium names.
+
 ![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/1f91d971-f558-49d2-9472-a3fafa6578c1)
 
 Note that ([due to a bug I thought I squashed but did not](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1449)) some items in careers may appear red:
