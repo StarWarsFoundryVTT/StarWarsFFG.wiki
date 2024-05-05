@@ -11,5 +11,6 @@
 * New feature walkthrough
     * [v1.2](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new-features-v1.2)
     * [v1.809](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.809)
+    * [v1.810](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.810)
 * Genesys
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-Started-with-Genesys>Getting started with Genesys
