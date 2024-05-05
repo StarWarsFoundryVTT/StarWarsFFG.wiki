@@ -1,4 +1,4 @@
-This page describes new functionality and workflow changes in (the currently unreleased) v1.809
+This page describes new functionality and workflow changes in v1.809
 
 # For Players
 ## XP Spending!
