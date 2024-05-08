@@ -5,6 +5,9 @@ This page describes new functionality and workflow changes in (the currently unr
 # For Players
 
 # For GMs
+## Purchasing Signature Abilities
+Signature abilities can now have upstream (specialization) links defined. If these are defined, the system will enforce them being acquired prior to allowing a player to buy the signature ability. You can automatically populate this data by rerunning the importer.
+
 In actor sheets v2, critical injuries are now in a dedicated tab. v1 sheets are unchanged.
 
 ![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/61a7d33c-6f50-402b-9ca5-169be17a318f)
