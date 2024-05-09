@@ -3,6 +3,8 @@ What are you doing here? This version isn't out!
 This page describes new functionality and workflow changes in (the currently unreleased) v1.810
 
 # For Players
+## Purchasing Force Powers
+Force the Force and Destiny players out there, your force rating is now checked before purchasing force powers (and the buy window shows the required force rating.)
 
 # For GMs
 ## Purchasing Signature Abilities
