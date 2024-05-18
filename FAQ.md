@@ -9,6 +9,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-manage-minion-groups-as-vehicles-eg-a-group-of-tie-fighters>How do I manage minion groups as vehicles, e.g. a group of TIE fighters?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#help-items-dont-have-special-qualities-linked-anymore>Help! Items don't have special qualities linked anymore
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#can-i-add-more-crew-roles-for-vehicles>Can I add more crew roles for vehicles?
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-edit-the-xp-log>How do I edit the XP log?
 
 # Why can't I set species, specialization, or career?
 These are drag-and drop fields - you don't type anything. Instead, you must drag e.g. a species which has already been created onto the character sheet.
@@ -110,3 +111,20 @@ Detailed information about Items, Careers, Species, etc. is the IP of Asmodee (p
 
 # Can I add more crew roles for vehicles?
 In the settings, under the Star Wars FFG section, there is a 'Configure Crew Roles' button that allows adding and managing the crew roles.
+
+# How do I edit the XP log?
+**Note**: The XP log is not intended to be edited. 
+
+The XP log is currently stored via flag data on actors. To edit it, you must grab the current log entries and update the flag to not include the entry you want removed. Below is a macro which demonstrates retrieving, logging, and setting the xpLog.
+```js
+const actorName = "test";
+const actor = game.actors.find(i => i.name === actorName)
+if (!actor) {
+  ui.notifications.warn("Unable to locate actor");
+  return;
+}
+const existingFlagData = actor.getFlag("starwarsffg", "xpLog");
+console.log(existingFlagData);
+const newFlagData = existingFlagData; // specify content you want to keep in this line
+await actor.setFlag("starwarsffg", "xpLog", newFlagData);
+```
