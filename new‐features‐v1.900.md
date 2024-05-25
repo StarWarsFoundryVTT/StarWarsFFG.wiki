@@ -11,6 +11,9 @@ Multiple changes have been made to actor sheets:
 Force the Force and Destiny players out there, your force rating is now checked before purchasing force powers (and the buy window shows the required force rating.)
 
 # For GMs
+## Combat
+The generic slot combat tracker _should_ actually work now. If you've turned it off, consider giving it another shot (and report bugs so I know they exist!)
+
 ## Compendiums, Oh My!
 In order to support v12, compendiums have moved from world-defined to system-defined. I've taken this chance to change which compendiums are available to  (hopefully) make it easier to find things.
 
