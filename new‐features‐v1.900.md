@@ -27,6 +27,8 @@ In order to support v12, compendiums have moved from world-defined to system-def
 - Vehicle sheets have undergone some work and now have crew on the second tab. You can roll weapons using crew directly from the weapons, now
 
 ## Importer improvements
-Yet again, tons of improvements have been made to the importer. You will probably want to re-run your import (especially due to the new compendiums.)
+Yet again, tons of improvements have been made to the importer. You will probably want to re-run your import (especially due to the new compendiums.) 
+
+You should still not re-run the importer multiple times without having clearing the `vehicle` and/or `actor` compendiums.
 
 ![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/61a7d33c-6f50-402b-9ca5-169be17a318f)
