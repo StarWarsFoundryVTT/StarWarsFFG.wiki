@@ -22,7 +22,9 @@ In order to support v12, compendiums have moved from world-defined to system-def
 - Signature abilities can now have upstream (specialization) links defined. If these are defined, the system will enforce them being acquired prior to allowing a player to buy the signature ability. You can automatically populate this data by rerunning the importer
 
 ## Sheet Changes
-In actor sheets v2, critical injuries are now in a dedicated tab. v1 sheets are unchanged.
+- All sheets now default to v2
+- In actor sheets v2, critical injuries are now in a dedicated tab. v1 sheets are unchanged
+- Vehicle sheets have undergone some work and now have crew on the second tab. You can roll weapons using crew directly from the weapons, now
 
 ## Importer improvements
 Yet again, tons of improvements have been made to the importer. You will probably want to re-run your import (especially due to the new compendiums.)
