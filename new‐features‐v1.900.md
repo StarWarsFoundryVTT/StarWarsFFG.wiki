@@ -1,6 +1,4 @@
-What are you doing here? This version isn't out!
----
-This page describes new functionality and workflow changes in (the currently unreleased) v1.900
+This page describes new functionality and workflow changes in v1.900, which adds support for FoundryVTT v12 and drops support for earlier versions.
 
 # For Players
 ## Actor Sheet Layout
