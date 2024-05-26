@@ -31,4 +31,4 @@ In order to support v12, compendiums have moved from world-defined to system-def
 ## Importer improvements
 Yet again, tons of improvements have been made to the importer. You will **HAVE TO** to re-run your import (especially due to the new compendiums.) 
 
-You should still not re-run the importer multiple times without having clearing the `vehicle` and/or `actor` compendiums.
+You should still not re-run the importer multiple times without having cleared the `vehicle` and/or `actor` compendiums.
