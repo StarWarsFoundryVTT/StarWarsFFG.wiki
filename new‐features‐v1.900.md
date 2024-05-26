@@ -20,6 +20,7 @@ In order to support v12, compendiums have moved from world-defined to system-def
 ## XP Spending
 - Players can now buy characteristics by clicking on the label below the value
 - Granting XP via the group manager now properly updates the XP log
+- Species can now have a starting XP defined, which granted added to characters when they receive the species
 - Signature abilities can now have upstream (specialization) links defined. If these are defined, the system will enforce them being acquired prior to allowing a player to buy the signature ability. You can automatically populate this data by rerunning the importer
 
 ## Sheet Changes
