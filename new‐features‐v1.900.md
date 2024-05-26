@@ -32,5 +32,3 @@ In order to support v12, compendiums have moved from world-defined to system-def
 Yet again, tons of improvements have been made to the importer. You will **HAVE TO** to re-run your import (especially due to the new compendiums.) 
 
 You should still not re-run the importer multiple times without having clearing the `vehicle` and/or `actor` compendiums.
-
-![image](https://github.com/StarWarsFoundryVTT/StarWarsFFG/assets/4709746/61a7d33c-6f50-402b-9ca5-169be17a318f)
