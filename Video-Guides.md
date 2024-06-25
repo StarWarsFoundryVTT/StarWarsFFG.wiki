@@ -1,6 +1,8 @@
 This page contains some video guides on how to do various things.
 
 # Getting Started/Tips and Tricks
+[![Updated Tips and Tricks](https://i3.ytimg.com/vi/-l0xKLmLj4M/maxresdefault.jpg)](https://www.youtube.com/watch?v=-l0xKLmLj4M&list=PLrMlnzahhWKK5gi0QqM0GCsOCfWfDzX6u)
+## Older guide
 [![Tips and Tricks](https://img.youtube.com/vi/6ce0qfWSTzU/0.jpg)](https://youtu.be/6ce0qfWSTzU)
 * 0:00 Summary of tools used 
 * 1:17 How to install the SWRPG System
