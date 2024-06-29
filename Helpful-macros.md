@@ -69,6 +69,7 @@ If you create a valid table with **non-compendium** critical injuries (described
     Description: Roll for critical injury/damage
     Author: Unknown
     NOTE: Make sure the critical tables are set up first: https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-Critical-Tables
+    NOTE: Confirmed to work with Foundry v12
     
     Release Notes
     v2.1 - 2023-02-17 - Adjusted linked tokens by Rysarian
