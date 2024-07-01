@@ -1236,3 +1236,348 @@ async function main() {
 main();
 ```
 </details>
+
+# Deal Damage to Target with Damage Application UI
+This is a GM only macro due to the need to update the target. Select the token that did the attack. Target the one hit by the attack. Use the macro and it will calculate damage and reduction, accounting for soak, pierce, breach and stun damage, and prompt a window where you can edit damage, reduction, or damage type, depending of your needs.
+If, for example, you're shooter is a vehicle, and your target is a stormtrooper, then damage needs adjusting, as weapon deal more damage regarding of the scale. The UI lets you modify it, and applies damage (to wounds/hull trauma or strain/system strain) when all modification is done.
+
+<details>
+<summary>Code</summary>
+
+```javascript
+/*
+    Description: Auto calculates damage from the last successful attack
+          from the attacker to the selected target.
+          Added Dialog to change values for ongoing attack before result
+          is applied.
+    Author: Rysarian (modified by Malven31)
+    
+    Release Notes
+    v6 - 2024-07-01 - Add Dialog UI to override damage and reduction (soak or shield); handle vehicle attacks; add message iterating to avoid parsing too many messages (only the 15 latest by default, with the "messageIterationLimit" variable)
+    v5 - 2023-12-30 - Prevent healing target if soak is greater than damage
+    v4 - 2023-05-11 - Adjust Breach, Pierce and Stun Damage detection for current OggDude data; replace failing _roll property access with rolls[0]; adjust breach and pierce rank access for Foundry v10 by FloSchwalm
+    v3 - 2023-03-11 - Updated to account for non-integer values for wounds or strain on the token sheet by LostestLocke
+    v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
+    v1 - <unknown> - Initial release
+*/
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
+
+let messageIterationLimit = 15;
+
+async function main() {
+    if (canvas.tokens.controlled.length !== 1) {
+        ui.notifications.info("Please select a single token.");
+        return;
+    }
+    let attacker = token.actor;
+    let messageSize = game.messages.size;
+    let currentIndex = messageSize - 1;
+    let minIndex = messageSize - messageIterationLimit;
+    if (minIndex < 0) {
+        minIndex = 0;
+    }
+    var messageIndex = -1; // Declare messageIndex outside of the loop
+    var attackerType = "";
+
+    // Get message to access damages, weapons and attributes
+    while (currentIndex >= minIndex) {
+        if (currentIndex < 0) {
+            break;
+        }
+
+        const message = game.messages.contents[currentIndex];
+
+        if (message.rolls[0]) {
+            if (message.speaker.actor === attacker.id) {
+                messageIndex = currentIndex;
+                attackerType = "ground";
+                break;
+            } else if (
+                message.rolls.length &&
+                message.rolls[0].data.parent._id === attacker.id
+            ) {
+                messageIndex = currentIndex;
+                attackerType = "vehicle";
+                break;
+            }
+        }
+        currentIndex--;
+    }
+
+    if (messageIndex === -1) {
+        ui.notifications.info("No Valid Damage Message Found.");
+        return;
+    }
+    let message = game.messages.contents[messageIndex];
+    let weapon = message.rolls[0].data;
+    if (message.rolls[0].ffg.success <= 0) {
+        ui.notifications.info("Attacker missed.");
+        return;
+    }
+
+    let targets = message.user.targets;
+    if (targets.size > 0) {
+        let targetToken = await canvas.tokens.get(targets.ids[0]);
+        let targetType =
+            targetToken.actor.system.stats["soak"] !== undefined
+                ? "ground"
+                : "vehicle";
+
+        var damage = 0;
+        var strain = "";
+        var woundOrTrauma = "";
+        var isStun = false;
+        var leftoverSoak = 0;
+        var totalDamage = 0;
+        var oldWounds = 0;
+        var oldStrain = 0;
+
+        // Handle cases where target is a ground actor or a vehicle actor
+        if (targetType === "ground") {
+            // Ground damage handling
+            let soak = parseInt(targetToken.actor.system.stats.soak.value);
+            oldWounds = Number.isInteger(
+                parseInt(targetToken.actor.system.stats.wounds.value)
+            )
+                ? parseInt(targetToken.actor.system.stats.wounds.value)
+                : 0;
+            oldStrain = Number.isInteger(
+                parseInt(targetToken.actor.system.stats.strain.value)
+            )
+                ? parseInt(targetToken.actor.system.stats.strain.value)
+                : 0;
+            let pierce = 0,
+                breach = 0;
+
+            let pierceList = await weapon.system.itemmodifier.filter((w) =>
+                w.name.toLowerCase().startsWith("pierce")
+            );
+            let breachList = await weapon.system.itemmodifier.filter((w) =>
+                w.name.toLowerCase().startsWith("breach")
+            );
+            let isStrain = await weapon.system.itemmodifier.filter((w) =>
+                w.name.toLowerCase().startsWith("stun damage")
+            );
+            isStrain += await weapon.system.itemmodifier.filter((w) =>
+                w.name.toLowerCase().startsWith("stun quality")
+            );
+
+            if (pierceList.length > 0) {
+                pierce = pierceList[0].system.rank;
+            }
+            if (breachList.length > 0) {
+                breach = breachList[0].system.rank * 10;
+            }
+
+            leftoverSoak = soak - (pierce + breach);
+            leftoverSoak = leftoverSoak < 0 ? 0 : leftoverSoak;
+            let baseDamage = weapon.system.damage?.adjusted
+                ? weapon.system.damage.adjusted
+                : weapon.system.damage.value;
+            let extraDamage = parseInt(message.rolls[0].ffg.success);
+            totalDamage = parseInt(baseDamage + extraDamage);
+            strain = "system.stats.strain.value";
+            woundOrTrauma = "system.stats.wounds.value";
+            damage = Math.max(0, parseInt(totalDamage));
+        } else if (targetType === "vehicle") {
+            // Vehicle damage handling
+            let armour = parseInt(targetToken.actor.system.stats.armour.value);
+            oldWounds = Number.isInteger(
+                parseInt(targetToken.actor.system.stats.hullTrauma.value)
+            )
+                ? parseInt(targetToken.actor.system.stats.hullTrauma.value)
+                : 0;
+            oldStrain = Number.isInteger(
+                parseInt(targetToken.actor.system.stats.systemStrain.value)
+            )
+                ? parseInt(targetToken.actor.system.stats.systemStrain.value)
+                : 0;
+
+            leftoverSoak = armour;
+            leftoverSoak = leftoverSoak < 0 ? 0 : leftoverSoak;
+            let baseDamage = weapon.system.damage?.adjusted
+                ? weapon.system.damage.adjusted
+                : weapon.system.damage.value;
+            let extraDamage = parseInt(message.rolls[0].ffg.success);
+            totalDamage = parseInt(baseDamage + extraDamage);
+            strain = "system.stats.systemStrain.value";
+            woundOrTrauma = "system.stats.hullTrauma.value";
+            damage = Math.max(0, parseInt(totalDamage));
+        }
+
+        // Confirmation dialog
+        let d = new Dialog(
+            {
+                title: "Damage Application",
+                content: `
+            <style>
+            this {
+                width: 500px;
+            }
+            pi {
+                color: #232e24;
+            }
+            pt {
+                color: #060521;
+                font-weight: bold;
+                min-width: 350px;
+                width: 350px;
+            }
+            </style>
+            <h3>Informations</h3>
+            <blockquote style="
+                        background-color: #ebe8e478;
+                        margin: 1.2em 12px;
+                        padding: 1px 5px;
+                        margin-top: 0;
+                        margin-bottom: 0;
+                        margin-left: 5px;
+                        margin-right: 5px;
+            ">
+                <div>
+                    <pi>
+                        This is a sum up of ongoing damage calculation.<br>
+                        <b>"Damage Done"</b> : damage dealt (before reduction).<br>
+                        <b>"Damage Reduction"</b> : reduce damage (soak or amour/shields).<br>
+                        <b>"Damage Type"</b> : target damage type.
+                    </pi>
+                </div>
+            </blockquote>
+            <hr>
+            <div>
+                <pt style="margin: 1.2em 12px;margin-top: 20px;min-width: 200px">
+                    Attacker Name :  </pt>
+                ${attacker.name}
+            </div>
+            <div>
+                <pt style="margin: 1.2em 12px;margin-top: 20px;min-width: 200px">
+                    Target Name :  </pt>
+                ${targetToken.actor.name}
+            </div>
+            <hr>
+            <h3>Damage Modification</h3>
+            <div>
+                <pt style="margin: 1.2em 12px;margin-top: 20px;min-width: 200px">
+                    Damage Done : </pt>
+                <input name="damage" id="damage" class="damage" style="width:40%" input type="number" value="${damage}" data-dtype="Integer" />
+            </div>
+            <div>
+                <pt style="margin: 1.2em 12px;margin-top: 20px;min-width: 200px">
+                    Damage Reduction : </pt>
+                <input name="soak" id="soak" class="soak" style="width:40%" input type="number" value="${leftoverSoak}" data-dtype="Integer" />
+            </div>
+            <div>
+                <div>
+                    <pt style="margin: 1.2em 12px;margin-top: 20px;min-width: 200px">
+                        Damage Type : </pt>
+                    <select id="woundsOrStrain" name="selection" onChange="change(this.value);">
+                        <option ${
+                            isStun === false ? 'selected="selected"' : ""
+                        }" value="wounds">Wounds / Hull Trauma</option>
+                        <option ${
+                            isStun === true ? 'selected="selected"' : ""
+                        }" value="strain">Strain / Mechanical Stress</option>
+                    </select>
+                </div>
+            </div>
+            <hr>
+            <script>
+            function change(param) {
+                switch (param) {
+                    case "wounds":
+                        isStun = false;
+                        break;
+                    case "strain":
+                        isStun = true;
+                        break;
+                }
+            }
+            </script>
+            `,
+                buttons: {
+                    one: {
+                        icon: '<i class="fas fa-check"></i>',
+                        label: "Apply Damage",
+                        callback: (html) => {
+                            // Get dialog fields, damage
+                            let damageChosen;
+                            damageChosen = parseInt(
+                                html.find(".damage").val(),
+                                10
+                            );
+                            if (isNaN(damageChosen)) {
+                                damageChosen = 0;
+                            }
+                            let leftoverSoakChosen;
+                            leftoverSoakChosen = parseInt(
+                                html.find(".soak").val(),
+                                10
+                            );
+                            if (isNaN(damageChosen)) {
+                                damageChosen = 0;
+                            }
+                            var damageTaken = 0;
+                            // Get select item, wounds / hull trauma or strain / mechanical strain
+                            var e = document.getElementById("woundsOrStrain");
+                            var selectedValue = e.value;
+                            var damageTypeChosen = "";
+                            if (selectedValue === "wounds") {
+                                damageTypeChosen = woundOrTrauma;
+                                damageTaken =
+                                    oldWounds +
+                                    (totalDamage - leftoverSoakChosen);
+                                damage = Math.max(0, parseInt(damageTaken));
+                            } else {
+                                damageTypeChosen = strain;
+                                damageTaken =
+                                    oldStrain +
+                                    (totalDamage - leftoverSoakChosen);
+                                // Handle minion and rival case, no strain, so go wounds instead
+                                if (
+                                    targetType === "ground" &&
+                                    targetToken.actor.system.stats["strain"] !==
+                                        undefined
+                                ) {
+                                    damageTypeChosen = woundOrTrauma;
+                                    damageTaken =
+                                        oldWounds +
+                                        (totalDamage - leftoverSoakChosen);
+                                }
+                            }
+                            // Finally update target attribute
+                            targetToken.actor.update({
+                                [damageTypeChosen]: damageTaken,
+                            });
+                        },
+                    },
+                    two: {
+                        icon: '<i class="fas fa-times"></i>',
+                        label: "Cancel",
+                        callback: () => console.log("Closed"),
+                    },
+                },
+                default: "two",
+                close: () =>
+                    console.log(
+                        "This always is logged no matter which option is chosen"
+                    ),
+            },
+            myDialogOptions
+        );
+
+        d.render(true);
+    } else {
+        ui.notifications.info("No tokens targeted.");
+    }
+}
+
+const myDialogOptions = {
+    width: 440,
+};
+
+main();
+
+```
+</details>
