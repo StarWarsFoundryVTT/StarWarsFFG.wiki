@@ -9,10 +9,9 @@
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Helpful-Modules>Modules
 * [Frequently Asked Questions](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ)
 * New feature walkthrough
-    * [v1.2](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new-features-v1.2)
-    * [v1.809](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.809)
     * [v1.900](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.900)
     * [v1.901](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.901)
     * [v1.902](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.902)
+    * [v1.903](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.903)
 * Genesys
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-Started-with-Genesys>Getting started with Genesys
