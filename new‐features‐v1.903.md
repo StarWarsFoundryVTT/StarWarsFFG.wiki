@@ -8,7 +8,7 @@ This page describes new functionality and workflow changes in v1.903.
 - TBD.
 
 # For GMs
-- The custom (generic slot) combat tracker has undergone another overhaul to make common workflows suck less
+- The custom (generic slot) combat tracker has undergone another overhaul to make common workflows easier to achieve (no more warnings when you try to do basic actions!)
     - The action taken when removing a combatant is now configurable
         - It defaults to "remove combatant only", which removes a combatant and leaves their slot intact
         - You can also set it to "remove last slot", which will remove the last slot in the combat (of the same disposition)
