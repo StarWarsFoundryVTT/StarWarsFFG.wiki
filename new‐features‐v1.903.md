@@ -2,13 +2,13 @@ This page describes new functionality and workflow changes in v1.903.
 
 # For Everyone
 - Messages are now themed! Yay! Item cards include more information (like damage, for weapons.)
-- Combat using the custom tracker has been further tweaked. It is now configurable (by the GM) which action is taken when you remove a combatant from combat. This means will no longer get the "you must claim a slot to remove a combatant (sorry)" message! Give it a shot and give @Wrycu feedback on Discord :)
 
 # For Players
 - TBD.
 
 # For GMs
 - The custom (generic slot) combat tracker has undergone another overhaul to make common workflows easier to achieve (no more warnings when you try to do basic actions!)
+- This means will no longer get the "you must claim a slot to remove a combatant (sorry)" message! Give it a shot and give @Wrycu feedback on Discord :)
     - The action taken when removing a combatant is now configurable
         - It defaults to "remove combatant only", which removes a combatant and leaves their slot intact
         - You can also set it to "remove last slot", which will remove the last slot in the combat (of the same disposition)
