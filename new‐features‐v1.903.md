@@ -2,6 +2,7 @@ This page describes new functionality and workflow changes in v1.903.
 
 # For Everyone
 - Messages are now themed! Yay! Item cards include more information (like damage, for weapons.)
+- The settings have been reorganized to be... well, organized
 
 # For Players
 - TBD.
@@ -14,5 +15,6 @@ This page describes new functionality and workflow changes in v1.903.
         - You can also set it to `remove last slot`, which will remove the last slot in the combat (of the same disposition)
         - You can also set it to `prompt`, which will ask which action to take each time you remove a combatant
         - Note that using `remove last slot` has minor bugs, e.g. removing multiple combatants at once does not work
+- The Importers have been removed from the settings. They are still present in the `compendium` and `actor` tabs
 
 You should still not re-run the importer multiple times without having cleared the `vehicle` and/or `actor` compendiums.
