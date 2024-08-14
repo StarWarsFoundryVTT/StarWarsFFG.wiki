@@ -916,6 +916,7 @@ Select a token.  Dialog will provide a choice between Cool and Discipline, rolli
         below to false.
     
     Release Notes
+    v3 - 2024-08-14 - Updated Macro to work on foundry v12
     v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
     v1 - 2022-08-30 - Initial release
 */
@@ -1015,7 +1016,7 @@ function show_strain_recovery_popup(using_actor, current_strain)
             recover: {
                 icon: '<i class="fas fa-check"></i>',
                 label: "Recover",
-                callback: (html) =>
+                callback: async (html) =>
                 {
                     let we_cool = html.find("#Cool")[0].checked;
                     let rolled_pool = we_cool ? cool_pool : discipline_pool;
@@ -1028,6 +1029,7 @@ function show_strain_recovery_popup(using_actor, current_strain)
                         },
                         flavor: `${qlocal("SWFFG.Rolling")} to heal ${qlocal("SWFFG.Strain")}...`
                     })
+                    await new Promise((resolve) => setTimeout(resolve,2000));
 
                     let min_heal = roll_result.ffg.success;
                     let max_heal = min_heal;
