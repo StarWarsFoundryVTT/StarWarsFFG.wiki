@@ -39,13 +39,13 @@ Narrative Die Types
 
 |Type|Die Color|Code|
 |-|-|-|
-|Ability|green|a|
-|Boost|blue|b|
-|Challenge|red|c|
-|Difficulty|purple|d|
-|Force|white|f|
-|Proficiency|yellow|p|
-|Setback|black|s|
+|Ability|green|da|
+|Boost|blue|db|
+|Challenge|red|dc|
+|Difficulty|purple|di|
+|Force|white|df|
+|Proficiency|yellow|dp|
+|Setback|black|ds|
 
 These can be strung together to create complex dice pools.
 
