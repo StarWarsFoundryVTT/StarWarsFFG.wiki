@@ -49,7 +49,7 @@ Narrative Die Types
 
 These can be strung together to create complex dice pools.
 
-`/roll 1da + 1dp + 3dd`
+`/roll 1da + 1dp + 3di`
 
 Rolls 1 Ability 1 Proficiency and 3 difficult dice.
 
