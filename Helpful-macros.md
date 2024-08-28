@@ -1583,3 +1583,88 @@ main();
 
 ```
 </details>
+
+# Update Actors after System Update
+This is a GM only macro. You may have noticed that career data for specializations and signature abilities, as well as species data for talents becomes broken after reach system update.  This macro re-links the data so purchasing with XP works again.
+
+<details>
+<summary>Code</summary>
+
+```javascript
+/*
+    Description: Re-links career and species data after a system update.
+    Author: Wrycu
+    
+    Release Notes
+    v1 - 2024-08-28 - Initial release
+*/
+/***********************************
+ * DO NOT Modify values below here *
+ ***********************************/
+for (const actor of game.actors) {
+  if (actor.type === "character") {
+    let career = actor.items.find(i => i.type === "career");
+    if (career) {
+      let careerUpdateData = {
+        'specializations': {},
+        'signatureabilities': {},
+      };
+      for (const specialization of Object.values(career.system.specializations)) {
+        let foundSpecialization = fromUuidSync(specialization.source);
+        if (!foundSpecialization) {
+          let updatedSpecialization = game.packs.get('starwarsffg.oggdudespecializations').index.find(i => i.name === specialization.name);
+          if (updatedSpecialization) {
+            careerUpdateData['specializations'][updatedSpecialization._id] = {
+              name: updatedSpecialization.name,
+              source: updatedSpecialization.uuid,
+              id: updatedSpecialization._id,
+              broken: false,
+            };
+            careerUpdateData['specializations'][`-=${specialization.id}`] = null;
+          }
+        }
+      }
+      for (const signatureAbility of Object.values(career.system.signatureabilities)) {
+        let foundSignatureAbility = fromUuidSync(signatureAbility.source);
+        if (!foundSignatureAbility) {
+          let updatedSignatureAbility = game.packs.get('starwarsffg.oggdudesignatureabilities').index.find(i => i.name === signatureAbility.name);
+          if (updatedSignatureAbility) {
+            careerUpdateData['signatureabilities'][updatedSignatureAbility._id] = {
+              name: updatedSignatureAbility.name,
+              source: updatedSignatureAbility.uuid,
+              id: updatedSignatureAbility._id,
+              broken: false,
+            };
+            careerUpdateData['signatureabilities'][`-=${signatureAbility.id}`] = null;
+          }
+        }
+      }
+      career.update({system: careerUpdateData});
+    }
+
+    let species = actor.items.find(i => i.type === "species");
+    if (species) {
+      let speciesUpdateData = {
+        'talents': {},
+      };
+      for (const talent of Object.values(species.system.talents)) {
+        let foundTalent = fromUuidSync(talent.source);
+        if (!foundTalent) {
+          let updatedTalent = game.packs.get('starwarsffg.oggdudetalents').index.find(i => i.name === talent.name);
+          if (updatedTalent) {
+            speciesUpdateData['talents'][updatedTalent._id] = {
+              name: updatedTalent.name,
+              source: updatedTalent.uuid,
+              id: updatedTalent._id,
+            };
+            speciesUpdateData['talents'][`-=${talent.id}`] = null;
+          }
+        }
+      }
+      species.update({system: speciesUpdateData});
+    }
+  }
+}
+```
+</details>
+
