@@ -59,8 +59,10 @@ RollTable.create({ name: "Critical Damage", results: rollresults, formula: "1d10
 ```
 </details>
 
-# Roll Critical Injuries From a Table
-If you create a valid table with **non-compendium** critical injuries (described above), you can use this macro. Note that it requires both tables to contain the word "Critical" in order to have the dropdown display correctly. If using a different language or spelling, change the macro to reflect the correct table names.
+# Roll Critical Injuries & Damage From a Table
+If you create a valid table with **non-compendium** critical injuries & damage (described above), you can use this macro. Note that it requires both tables to contain the word "Critical" in order to have the dropdown display correctly. If using a different language or spelling, change the macro to reflect the correct table names.
+
+To use it, select a token and run the macro. It will default to Critical Injuries or Critical Damage depending on the type of token selected, but you can override it in the popup.
 <details>
 <summary>Code & Details</summary>
 
