@@ -918,6 +918,9 @@ Select a token.  Dialog will provide a choice between Cool and Discipline, rolli
         below to false.
     
     Release Notes
+    v4 - 2024-11-25 - Check if actor has Balance talent and add force pool max to the skill check
+                      Change speaker alias to speaker actor for chat message
+                      Improve render for the dialog: Remove source of skill and display them in grid
     v3 - 2024-08-14 - Updated Macro to work on foundry v12
     v2 - 2023-02-01 - Updated for Foundry v10 compatability by Wrycu
     v1 - 2022-08-30 - Initial release
@@ -962,6 +965,11 @@ function show_strain_recovery_popup(using_actor, current_strain)
 {
     let cool_skill = get_skill(using_actor, "Cool");
     let discipline_skill = get_skill(using_actor, "Discipline");
+    let balance_talent = get_talent(using_actor, "balance");
+    let skillForce = 0;
+    if (balance_talent.length != 0) {
+        skillForce = get_force(using_actor);
+    }
 
     let actor_sheet = using_actor.sheet.getData();
 
@@ -993,8 +1001,8 @@ function show_strain_recovery_popup(using_actor, current_strain)
         return;
     }
 
-    let cool_pool = build_pool(cool_skill, cool_char);
-    let discipline_pool = build_pool(discipline_skill, discipline_char);
+    let cool_pool = build_pool(cool_skill, cool_char, skillForce);
+    let discipline_pool = build_pool(discipline_skill, discipline_char, skillForce);
 
     let cool_checked = "";
     let discipline_checked = "";
@@ -1005,9 +1013,21 @@ function show_strain_recovery_popup(using_actor, current_strain)
 
     let popup_content = `
 <h2>Select Recovery Skill</h2>
-<div class="dice-pool-dialog">
-<p /><input type = "radio" id = "Cool" name = "selected_skill" value = "Cool"${cool_checked} /> ${cool_skill.label} <div id="cool_preview"></div>
-<p /><input type = "radio" id = "Discipline" name = "selected_skill" value = "Discipline"${discipline_checked} /> ${discipline_skill.label} <div id="discipline_preview"></div>
+<div class="grid grid-2col">
+ <div class="form-group">
+  <label for="Cool">
+   <input type="radio" id="Cool" name="selected_skill" value="Cool"${cool_checked} />
+   ${cool_skill.label}
+   <div id="cool_preview"></div>
+  </label>
+ </div>
+ <div class="form-group">
+  <label for="Discipline">
+   <input type="radio" id="Discipline" name="selected_skill" value="Discipline"${discipline_checked} />
+   ${discipline_skill.label}
+   <div id="discipline_preview"></div>
+  </label>
+ </div>
 </div>
     `;
 
@@ -1027,7 +1047,7 @@ function show_strain_recovery_popup(using_actor, current_strain)
                     let roll_result = new game.ffg.RollFFG(rolled_pool.renderDiceExpression());
                     roll_result.toMessage({
                         speaker: {
-                            alias: using_actor.name
+                            actor: using_actor
                         },
                         flavor: `${qlocal("SWFFG.Rolling")} to heal ${qlocal("SWFFG.Strain")}...`
                     })
@@ -1090,14 +1110,14 @@ function show_strain_recovery_popup(using_actor, current_strain)
 //helpers
 //=================
 
-function build_pool(skill, characteristic)
+function build_pool(skill, characteristic, skillForce)
 {
     let preview_dice_pool = new DicePoolFFG({
         ability: Math.max(characteristic?.value ? characteristic.value : 0, skill?.rank ? skill.rank : 0),
         boost: skill.boost,
         setback: skill.setback,
         remsetback: skill.remsetback,
-        force: skill.force,
+        force: skill.force + skillForce,
         advantage: skill.advantage,
         dark: skill.dark,
         light: skill.light,
@@ -1106,18 +1126,6 @@ function build_pool(skill, characteristic)
         success: skill.success,
         triumph: skill?.triumph ? skill.triumph : 0,
         despair: skill?.despair ? skill.despair : 0,
-        source: {
-            skill: skill?.ranksource?.length ? skill.ranksource : [],
-            boost: skill?.boostsource?.length ? skill.boostsource : [],
-            remsetback: skill?.remsetbacksource?.length ? skill.remsetbacksource : [],
-            setback: skill?.setbacksource?.length ? skill.setbacksource : [],
-            advantage: skill?.advantagesource?.length ? skill.advantagesource : [],
-            dark: skill?.darksource?.length ? skill.darksource : [],
-            light: skill?.lightsource?.length ? skill.lightsource : [],
-            failure: skill?.failuresource?.length ? skill.failuresource : [],
-            threat: skill?.threatsource?.length ? skill.threatsource : [],
-            success: skill?.successsource?.length ? skill.successsource : [],
-        },
     });
     preview_dice_pool.upgrade(Math.min(characteristic.value, skill.rank));
     return preview_dice_pool;
@@ -1152,6 +1160,15 @@ function is_skill_better(first_pool, second_pool)
         return true;
 
     return false;
+}
+
+//get a given talent from the actor
+function get_talent(using_actor, talent_name) {
+    return using_actor?.talentList.filter(item => item.name.toLowerCase() === talent_name);
+}
+
+function get_force(using_actor) {
+    return using_actor?.system?.stats.forcePool.max;
 }
 ```
 </details>
