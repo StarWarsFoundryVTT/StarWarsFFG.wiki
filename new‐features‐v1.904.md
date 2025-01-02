@@ -2,7 +2,7 @@ This page describes new functionality and workflow changes in v1.904.
 
 # For Everyone
 - Species, careers, specializations, signature abilities, and force powers are now alphabetized on character sheets
-- Most item types now have "sources" split into a different tab. Sources are no longer included in the description of items
+- Most item types now have "sources" split into a different tab. Sources are no longer included in the description of items, and cannot be edited
 - Talents now have a "long description" tab. You can use this to type out the full description without filling up the TL;DR version
 - The "special" field of weapons is now under the "configuration" tab
 
