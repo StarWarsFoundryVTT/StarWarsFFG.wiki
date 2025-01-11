@@ -35,15 +35,13 @@ Because the content of FFG Star Wars is copyrighted, you'll need to fill content
 
 ## Importing OggDude data
 To import the vast majority of item data, you can use the [OggDude](https://www.swrpgcommunity.com/gm-resources/apps-dice-utilities/oggdudes-generator) dataset importer.
-1. From within your world, select `Game Settings`
-2. Click `Configure Settings`
-3. Select `System Settings`
-4. Click `OggDude Dataset Importer`
-5. ZIP up the `Data` folder of your OggDude Character Generator (picture below)
-6. Select your zipped *data* file using the "Choose File" file picker
-7. Click `Load File`
-8. Select the types of things you'd like to import
-9. Click `Start Import`
+1. From within your world, select the Compendium tab (closed book icon)
+1. Click `OggDude Dataset Importer` at the bottom of the tab
+1. ZIP up the `Data` folder of your OggDude Character Generator (picture below)
+1. Select your zipped *data* file using the "Choose File" file picker
+1. Click `Load File`
+1. Select the types of things you'd like to import
+1. Click `Start Import`
 
 The resulting data is added to a series of Compendiums. 
 
@@ -64,10 +62,8 @@ Do NOT lock the imported compendiums. If you do so, you will not be able to impo
 You can import all of the NPCs listed on [Star Wars Adversaries](http://swa.stoogoff.com/) as well. To do so:
 1. Navigate to the [Github page](https://github.com/stoogoff/sw-adversaries)
 1. Click the green `Code` button and select `Download ZIP`
-1. From within your world, select `Game Settings`
-1. Click `Configure Settings`
-1. Select `System Settings`
-1. Select `SW Adversaries Importer`
+1. From within your world, select the Compendium tab (closed book icon)
+1. Click `Adversaries Dataset Importer` at the bottom of the tab
 1. Select the ZIP you downloaded in step 2
 1. Click "Start Import"
 
