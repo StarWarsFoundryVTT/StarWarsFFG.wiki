@@ -128,3 +128,7 @@ console.log(existingFlagData);
 const newFlagData = existingFlagData; // specify content you want to keep in this line
 await actor.setFlag("starwarsffg", "xpLog", newFlagData);
 ```
+
+# I've spent forever filling out my Oggdude data. Can I import it?
+
+Yes! Instructions will be added shortly.
