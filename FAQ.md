@@ -132,4 +132,5 @@ await actor.setFlag("starwarsffg", "xpLog", newFlagData);
 
 # I've spent forever filling out my Oggdude data. Can I import it?
 
-Yes! Instructions will be added shortly.
+**Note:** The data editor only includes data you have modified in the resulting files. If you have not modified every piece of information for every item, it is recommended to go through the standard import _first_, then follow these instructions.
+
