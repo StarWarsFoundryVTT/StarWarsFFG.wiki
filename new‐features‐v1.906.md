@@ -14,3 +14,4 @@ This page describes new functionality and workflow changes in v1.906.
 - There's a minion kill button on minion character sheets (lets you kill one or the entire group)
 - The bio of Nemesis actors is now visible to anyone with `Observe` permissions
     - GMs can hide text in the bio by using the `secret` text block, which will be blocked out from players viewing it
+- A blurb has been added to the Wiki about importing custom Oggdude data - see the page [here](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#ive-spent-forever-filling-out-my-oggdude-data-can-i-import-it)
