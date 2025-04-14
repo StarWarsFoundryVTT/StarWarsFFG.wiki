@@ -9,8 +9,8 @@
 * [Reddit - Star Wars Maps](https://www.reddit.com/r/Star_Wars_Maps/)
 * [DungeonDraft](https://dungeondraft.net/) permits easy map creation and has integrations with Foundry, for which users have reported success with the following asset packs:
     * [Star Wars Asset Pack I](https://cartographyassets.com/assets/5369/star-wars-asset-pack-i/)
-    * [GF Valuables](https://cartographyassets.com/product/gf-valuables/)
-    * [GF Cyberpunk City Streets](https://cartographyassets.com/product/gf-cyberpunk-city-streets/)
+    * [GF Valuables](https://cartographyassets.com/assets/5503/gf-valuables/)
+    * [GF Cyberpunk City Streets](https://cartographyassets.com/assets/5667/gf-cyberpunk-city-streets/)
     * [Sci-Fi and Modern assets](https://cartographyassets.com/product/sci-fi-and-modern-assets-free-version/)
     * [Tree House: Summer + Autumn](https://cartographyassets.com/product/tree-house-summerautumn/)
     * [Benthic Botany](https://cartographyassets.com/product/benthic-botany/)
