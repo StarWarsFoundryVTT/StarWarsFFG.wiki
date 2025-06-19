@@ -36,9 +36,6 @@ Check out the [effects page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/w
 # Playlist Importer
 [Playlist Importer](https://foundryvtt.com/packages/playlist_import/) is a wonderful module which permits you to import massive quantities of audio and creates playlists. A must-have for anyone with an existing audio collection, it's really only needed once.
 
-# Pool Party
-[Pool Party](https://github.com/BoltsJ/ffg-pool-party) allows the GM to share dice pools with players in order to have a collaborative building of the pool.
-
 # Status Icon Counters
 [Status Icon Counters](https://foundryvtt.com/packages/statuscounter/) allows dynamically including numbers in token status effects for e.g. stimpack usage.
 
