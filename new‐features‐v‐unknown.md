@@ -1,7 +1,8 @@
 This page describes new functionality and workflow changes in v-unknown
 
 # For Everyone
-- TBD
+- You can now roll force powers on actors using a new button
+    - It was already possible to roll them, but this change should make it much more discoverable
 
 # For Players
 - TBD
