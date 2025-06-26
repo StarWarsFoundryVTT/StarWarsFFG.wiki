@@ -8,4 +8,4 @@ This page describes new functionality and workflow changes in v-unknown
 - TBD
 
 # For GMs
-- TBD
+- Support has been added for universal specializations. The data will need to be re-imported to reflect this
