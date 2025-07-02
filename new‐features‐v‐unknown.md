@@ -7,10 +7,15 @@ This page describes new functionality and workflow changes in v-unknown
 - You can now roll force powers on actors using a new button
     - It was already possible to roll them, but this change should make it much more discover-able
 - Careers and specializations now support career skills natively. The Oggdude importer has been updated to populate this information
+- The Oggdude _character_ importer has been deprecated. Please create characters within Foundry
+- Talents being dropped onto Specializations now properly transfer Force Talent, Conflict, and Ranks
+- Attachments and Mods have been given another pass and should behave more consistently across different use cases
 
 # For Players
 - TBD
 
 # For GMs
 - Support has been added for universal specializations. The data will need to be re-imported to reflect this
-- The Oggdude _character_ importer has been deprecated. Please create characters within Foundry
+- Custom Status Effects have been added. These can modify the dice pool (thanks to the Active Effect implementation!)
+    - This may require enabling them on CUB or similar, if loaded
+
