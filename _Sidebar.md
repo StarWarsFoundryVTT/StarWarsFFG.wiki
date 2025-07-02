@@ -2,6 +2,7 @@
     * [Create the critical tables](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-Critical-Tables)
     * [Create custom skills](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-custom-skill-lists)
     * [Video guides](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Video-Guides)
+    * [Custom Statuses](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Creating-New-Statuses)
 * Helpful resources
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/assets>Assets & Artwork
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Misc-Helpful-stuff>Misc
