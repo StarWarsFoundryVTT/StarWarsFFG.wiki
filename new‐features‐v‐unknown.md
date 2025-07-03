@@ -15,6 +15,7 @@ This page describes new functionality and workflow changes in v-unknown
 - TBD
 
 # For GMs
+- **IT IS STRONGLY ENCOURAGED TO DO A FULL RE-IMPORT OF ANY OGGDUDE DATA**
 - Support has been added for universal specializations. The data will need to be re-imported to reflect this
 - Custom Status Effects have been added. These can modify the dice pool (thanks to the Active Effect implementation!)
     - This may require enabling them on CUB or similar, if loaded
