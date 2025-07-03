@@ -10,6 +10,7 @@ This page describes new functionality and workflow changes in v-unknown
 - The Oggdude _character_ importer has been deprecated. Please create characters within Foundry
 - Talents being dropped onto Specializations now properly transfer Force Talent, Conflict, and Ranks
 - Attachments and Mods have been given another pass and should behave more consistently across different use cases
+- For old worlds, you may need to equip/unequip items to have soak/defense/encumbrance updated properly
 
 # For Players
 - TBD
