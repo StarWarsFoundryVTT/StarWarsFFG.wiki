@@ -6,7 +6,7 @@ To edit stats directly (instead of granting things to yourself), you'll need to 
 2. Check `Enable Edit Mode`
 3. Click `Accept`
 
-![image](https://github.com/user-attachments/assets/4fd8b90a-0197-48b5-ad07-7d029ace1bf6)
+![image](https://github.com/user-attachments/assets/0895041a-2086-409d-9b4e-5136de7e6c64)
 
 To disable it, repeat the steps or reload the page - Edit Mode is not persistent and is intended to make changes before leaving it.
 
