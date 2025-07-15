@@ -1,4 +1,4 @@
-As of TBD version, you may notice that you can no longer edit most fields on characters.  This is **not enforcing XP spending** and is **not a bug** - instead, it's a side effect of [Active Effects](https://foundryvtt.com/article/active-effects/) being implemented in the system.  
+As of 1.907, you may notice that you can no longer edit most fields on characters.  This is **not enforcing XP spending** and is **not a bug** - instead, it's a side effect of [Active Effects](https://foundryvtt.com/article/active-effects/) being implemented in the system.  
 
 To edit stats directly (instead of granting things to yourself), you'll need to enable `Edit Mode` in the sheet options.
 
