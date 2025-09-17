@@ -1,1 +1,1 @@
-See https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.907; this was a hotfix for that version.
+See [the 1.907 page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.907); this was a hotfix for that version.
