@@ -48,3 +48,10 @@ CONFIG.statusEffects.push({
   },
 });
 ```
+
+# Adding to the system
+
+These can be added to the system via the settings (under `combat`). Note that the settings method expects a single-line string, e.g.:
+```
+[{"id": "starwarsffg-success-combat-2","img": "icons/containers/barrels/barrel-chestnut-tan.webp","name": "SWFFG.Status.Success.Combat","changes": [{"key": "system.skills.Astrogation.boost","mode": 2,"value": 1}],"system": {"duration": "combat"}}]
+```
