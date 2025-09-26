@@ -18,5 +18,6 @@
     * [v1.906](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.906)
     * [v1.907](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.907)
     * [v1.909](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.909)
+    * [v1.910](https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/new%E2%80%90features%E2%80%90v1.910)
 * Genesys
     * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/Getting-Started-with-Genesys>Getting started with Genesys
