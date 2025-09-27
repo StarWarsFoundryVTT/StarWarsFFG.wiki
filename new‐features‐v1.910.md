@@ -8,4 +8,4 @@ This page describes new functionality and workflow changes in v-1.910
 - N/A
 
 # For GMs
-- Several Oggdude data importer bugs have been corrected. It is recommended that you re-import all data.
+- Several Oggdude data importer bugs have been corrected. It is recommended that you re-import all species and talents data.
