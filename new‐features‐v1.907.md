@@ -1,5 +1,7 @@
 This page describes new functionality and workflow changes in v-1.907
 
+_**THIS VERSION HAS KNOWN XP BUGS. IT IS HIGHLY RECOMMENDED YOU UPDATE SYSTEM VERSIONS.**_
+
 # For Everyone
 - [Active Effects](https://foundryvtt.com/article/active-effects/) have been implemented. Due to how they work, directly editing actors now requires more steps. 
     - **This is not XP spending being enforced, a bug, or a lack of permissions**
