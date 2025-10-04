@@ -1,5 +1,7 @@
 This page describes new functionality and workflow changes in v-1.909
 
+_**THIS VERSION HAS KNOWN XP BUGS. IT IS HIGHLY RECOMMENDED YOU UPDATE SYSTEM VERSIONS.**_
+
 # For Everyone
 - Default images for common items and actor types have been updated!
     - These were done by `DistraKit` ([Twitter](https://x.com/DistraKit))
