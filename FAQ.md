@@ -19,17 +19,12 @@ These are drag-and drop fields - you don't type anything. Instead, you must drag
 
 WARNING!! This Foundry release is/can be unstable, most if not all modules may not be supported, you're on your own essentially.  You use it at your own risk!
 
-1.  BACKUP any worlds you want to be able to still use on the stable version of Foundry
-2.  Go to the git hub page and click the green `Code` button and select `Download zip`
-3.  Unzip the zip file and copy the contents from the `StarWarsFFG` into the Foundry user data folder `/Data/systems/starwarsffg`
-4.  Edit the `starwarsffg/system.json` file and increase the `version` value by one, e.g. `1.906` would become `1.907`. This makes sure that any world migration code gets executed
-
-You are now ready to embark on the dangerous journey of living on the edge with the latest development code.
-
-NOTE!  This WILL break, it is NOT recommended to use this version in your regular gaming sessions.  
-
-(Likely outdated, but might be helpful: If you need additional help install the dev branch, see this video [https://www.youtube.com/watch?v=1zVldcdQAF4](https://www.youtube.com/watch?v=1zVldcdQAF4) or ask in the Foundry Discord, starwars-ffg channel.)
-
+1. Close Foundry, if it's open
+2. Download the ZIP of the latest code by clicking [here](https://github.com/StarWarsFoundryVTT/StarWarsFFG/archive/refs/heads/main.zip)
+3. Extract the ZIP to a location of your choosing
+4. Rename the resulting folder from `StarWarsFFG-main` to `starswarsffg`
+5. Move the folder to the `systems` directory in your Foundry Data directory. Your system.json file should look like this: `<foundry_data>/Data/systems/starwarsffg/system.json`
+6. Start Foundry back up and create a world using the system
 
 # How do I manually roll dice?
 
