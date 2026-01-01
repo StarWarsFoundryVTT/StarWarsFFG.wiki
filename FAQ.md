@@ -22,7 +22,7 @@ WARNING!! This Foundry release is/can be unstable, most if not all modules may n
 1. Close Foundry, if it's open
 2. Download the ZIP of the latest code by clicking [here](https://github.com/StarWarsFoundryVTT/StarWarsFFG/archive/refs/heads/main.zip)
 3. Extract the ZIP to a location of your choosing
-4. Rename the resulting folder from `StarWarsFFG-main` to `starswarsffg`
+4. Rename the resulting folder from `StarWarsFFG-main` to `starwarsffg`
 5. Move the folder to the `systems` directory in your Foundry Data directory. Your system.json file should look like this: `<foundry_data>/Data/systems/starwarsffg/system.json`
 6. Start Foundry back up and create a world using the system
 
