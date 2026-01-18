@@ -16,3 +16,4 @@ The following issues are known to be present in 1.910
 2. XP total/available can be quite messed up if XP is spent while `edit mode` is enabled. Please be sure to disable edit mode before spending any XP!
 3. `edit mode` can cause issues with stats if >1 person has the sheet open at a time while it's enabled. Make sure to coordinate with GM & players when enabling / disabling it!
 4. migrations from a system version of <= 1.903 sometimes results in stats forever going up. I recommend you create a new world or create new actors/items if you experience this
+5. Using custom oggdude datasets sometimes results in Active Effects not being properly created (e.e.g, species do not modify stats)
