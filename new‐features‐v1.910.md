@@ -14,3 +14,4 @@ This page describes new functionality and workflow changes in v-1.910
 The following issues are known to be present in 1.910
 1. `defense` mods apply to both melee and ranged, even if a specific one is chosen
 2. XP total/available can be quite messed up if XP is spent while `edit mode` is enabled. Please be sure to disable edit mode before spending any XP!
+3. migrations from a system version of <= 1.903 sometimes results in stats forever going up. I recommend you create a new world or create new actors/items if you experience this
