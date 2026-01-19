@@ -1687,3 +1687,63 @@ for (const actor of game.actors) {
 ```
 </details>
 
+# Restore Active Effects if things are wonky
+
+<details>
+<summary>Code</summary>
+```js
+// ENTER ACTOR NAME BELOW
+const actorName = "DS-2";
+// ----------------------------
+// DO NOT EDIT BELOW THIS LINE
+// ----------------------------
+const actor = game.actors.getName(actorName);
+const itemTypes = ["species", "career"];
+ 
+// for this pass, re-enable all AEs
+for (const itemType of itemTypes) {
+const items = actor.items.filter(i => i.type === itemType);
+for (const item of items) {
+  console.log(item)
+  for (const effect of item.effects) {
+    console.log(effect.name)
+    effect.update({disabled: false});
+  }
+}
+}
+ 
+// specializations
+const items = actor.items.filter(i => i.type === "specialization");
+for (const item of items) {
+  console.log(item)
+  console.log(item.name)
+  for (const effect of item.effects) {
+    console.log(effect.name)
+    if (effect.name === "(inherent)") {
+      effect.update({disabled: false});
+    }
+    for (let i = 0; i < 10; i++) {
+      const talent = item.system.talents[`talent${i}`];
+      console.log(talent.name)
+      const isMatch = Object.keys(talent.attributes).includes(effect.name);
+      if (isMatch) {
+        if (talent.islearned) {
+          effect.update({disabled: false});
+        }
+      }
+    }
+    // base level increases
+    const isMatch = Object.keys(item.system.attributes).includes(effect.name);
+    if (isMatch) {
+      effect.update({disabled: false});
+    }
+  }
+}
+// AEs on actor (purchases)
+for (const effect of actor.effects) {
+  if (effect.name.includes("purchased")) {
+    effect.update({disabled: false});
+  }
+}
+```
+</details>
