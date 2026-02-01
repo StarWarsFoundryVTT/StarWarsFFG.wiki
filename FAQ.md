@@ -11,7 +11,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#can-i-add-more-crew-roles-for-vehicles>Can I add more crew roles for vehicles?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-edit-the-xp-log>How do I edit the XP log?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#ive-spent-forever-filling-out-my-oggdude-data-can-i-import-it>I've spent forever filling out my Oggdude data. Can I import it?
-* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#why-isn't-v2-backwards-compatible>Why isn't v2 backwards-compatible?
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#why-isnt-v2-backwards-compatible>Why isn't v2 backwards-compatible?
 
 # Why can't I set species, specialization, or career?
 These are drag-and drop fields - you don't type anything. Instead, you must drag e.g. a species which has already been created onto the character sheet.
