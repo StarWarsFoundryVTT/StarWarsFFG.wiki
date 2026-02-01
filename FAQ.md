@@ -11,6 +11,7 @@
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#can-i-add-more-crew-roles-for-vehicles>Can I add more crew roles for vehicles?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#how-do-i-edit-the-xp-log>How do I edit the XP log?
 * <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#ive-spent-forever-filling-out-my-oggdude-data-can-i-import-it>I've spent forever filling out my Oggdude data. Can I import it?
+* <a href=https://github.com/StarWarsFoundryVTT/StarWarsFFG/wiki/FAQ#why-isn't-v2-backwards-compatible>Why isn't v2 backwards-compatible?
 
 # Why can't I set species, specialization, or career?
 These are drag-and drop fields - you don't type anything. Instead, you must drag e.g. a species which has already been created onto the character sheet.
@@ -135,3 +136,14 @@ await actor.setFlag("starwarsffg", "xpLog", newFlagData);
 
 3. Copy and rename your `DataCustom` folder to `Data`
 4. Follow the normal import steps (ZIP it and use the inmporter)
+
+# Why isn't v2 backwards compatible?
+
+The Foundry Star Wars FFG system v2 isn't compatible with previous versions of itself. What gives?
+
+There are several reasons for this:
+1. Migrations from pre-Active Effect systems (`1.907`+) have been filled with errors. I have not been able to find the time, motivation, or detail to improve the existing migration, meaning v2 has those same _migration_ issues from old worlds
+    * In order to address this long-term, any remaining issues need to be isolated from those caused by migrations
+2. As part of introducing the character creator, fairly significant changes were made to things like obligation/duty/morality. Any automatic migration would result in only partially complete data.
+
+_Note:_ You will still be able to play in worlds like this, but a warning will be presented to every user every time they load the world.
