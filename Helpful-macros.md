@@ -1691,7 +1691,9 @@ for (const actor of game.actors) {
 
 <details>
 <summary>Code</summary>
-```js
+
+```javascript
+
 // ENTER ACTOR NAME BELOW
 const actorName = "DS-2";
 // ----------------------------
@@ -1747,3 +1749,13 @@ for (const effect of actor.effects) {
 }
 ```
 </details>
+
+# Un-break combat tab
+
+Use the following macro to end combat. Useful if the combat tracker is broken and not showing anything.
+
+```javascript
+for (const combat of game.combats) {
+  await combat.endCombat();
+}
+```
