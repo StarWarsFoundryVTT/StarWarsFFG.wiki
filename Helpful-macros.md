@@ -1494,12 +1494,10 @@ async function main() {
                     <pt style="margin: 1.2em 12px;margin-top: 20px;min-width: 200px">
                         Damage Type : </pt>
                     <select id="woundsOrStrain" name="selection" onChange="change(this.value);">
-                        <option ${
-                            isStun === false ? 'selected="selected"' : ""
-                        }" value="wounds">Wounds / Hull Trauma</option>
-                        <option ${
-                            isStun === true ? 'selected="selected"' : ""
-                        }" value="strain">Strain / Mechanical Stress</option>
+                        <option ${isStun === false ? 'selected="selected"' : ""
+                    }" value="wounds">Wounds / Hull Trauma</option>
+                        <option ${isStun === true ? 'selected="selected"' : ""
+                    }" value="strain">Strain / Mechanical Stress</option>
                     </select>
                 </div>
             </div>
@@ -1544,33 +1542,36 @@ async function main() {
                             var e = document.getElementById("woundsOrStrain");
                             var selectedValue = e.value;
                             var damageTypeChosen = "";
-                            if (selectedValue === "wounds") {
-                                damageTypeChosen = woundOrTrauma;
-                                damageTaken =
-                                    oldWounds +
-                                    (totalDamage - leftoverSoakChosen);
-                                damage = Math.max(0, parseInt(damageTaken));
-                            } else {
-                                damageTypeChosen = strain;
-                                damageTaken =
-                                    oldStrain +
-                                    (totalDamage - leftoverSoakChosen);
-                                // Handle minion and rival case, no strain, so go wounds instead
-                                if (
-                                    targetType === "ground" &&
-                                    targetToken.actor.system.stats["strain"] !==
-                                        undefined
-                                ) {
+                            if (damageChosen > leftoverSoakChosen) {
+                                if (selectedValue === "wounds") {
                                     damageTypeChosen = woundOrTrauma;
                                     damageTaken =
                                         oldWounds +
-                                        (totalDamage - leftoverSoakChosen);
+                                        (damageChosen - leftoverSoakChosen);
+                                    damage = Math.max(0, parseInt(damageTaken));
+                                } else {
+                                    damageTypeChosen = strain;
+                                    damageTaken =
+                                        oldStrain +
+                                        (damageChosen - leftoverSoakChosen);
+                                    // Handle minion and rival case, no strain, so go wounds instead
+                                    if (
+                                        targetType === "ground" &&
+                                        targetToken.actor.system.stats["strain"] !==
+                                        undefined
+                                    ) {
+                                        damageTypeChosen = woundOrTrauma;
+                                        damageTaken =
+                                            oldWounds +
+                                            (damageChosen - leftoverSoakChosen);
+                                    }
                                 }
+                                // Finally update target attribute
+                                targetToken.actor.update({
+                                    [damageTypeChosen]: damageTaken,
+                                });
                             }
-                            // Finally update target attribute
-                            targetToken.actor.update({
-                                [damageTypeChosen]: damageTaken,
-                            });
+
                         },
                     },
                     two: {
