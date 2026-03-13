@@ -15,4 +15,4 @@ relevant tracker (e.g., creating an `obligation` item and setting it to type `mo
 
 # Known Issues
 The following issues are known to be present in 2.0.0
-- Basic changes from items are not being applied (for example, encumbrance). To fix it, open the sheet and modify the value.
+- Basic changes from items are not being applied (for example, encumbrance). To fix it, open the sheet and modify the value. (FIXED IN `2.0.1`)
