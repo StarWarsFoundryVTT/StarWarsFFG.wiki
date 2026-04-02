@@ -41,6 +41,7 @@ You can do the same as above, but for critical hits:
     Author: Unknown
     
     Release Notes
+    v4 - 2026-04-01 - Updated for Foundry v13 compatability by josht-dev
     v3 - 2024-06-29 - Updated for Foundry v12 compatability by Wrycu
     v2 - 2023-01-31 - Updated for Foundry v10 compatability by Wrycu
     v1 - 2021-05-31 - Initial release
@@ -53,7 +54,7 @@ let critdamagevalues = game.items.filter(item => item.type === "criticaldamage")
 
 let sorted = critdamagevalues.sort((a,b) => { return a.system.min < b.system.min ? -1 : a.system.min > b.system.min ? 1 : 0});
 
-let rollresults = sorted.map(item => { return { type: 1, img: item.img, documentCollection: "Item", weight: 1, range: [item.system.min, item.system.max], resultId: item._id, text: item.name }});
+let rollresults = sorted.map(item => { return { type: 1, img: item.img, documentCollection: "Item", weight: 1, range: [item.system.min, item.system.max], documentUuid: item.uuid }});
 
 RollTable.create({ name: "Critical Damage", results: rollresults, formula: "1d100" });
 ```
