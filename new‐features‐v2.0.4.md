@@ -7,7 +7,7 @@ This page describes new functionality and workflow changes in v-2.0.4
 - TBD
 
 # For GMs
-- TBD
+- Several fixes require a re-import of items to apply. Consider performing a new import of data
 
 # Known Issues
 The following issues are known to be present in 2.0.4
