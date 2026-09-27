@@ -1,7 +1,7 @@
 This page describes new functionality and workflow changes in v-2.0.4
 
 # For Everyone
-- TBD
+- A new compendium browser has been added! You can now view/search compendiums by item name, type, tag, etc! Try it out! (It's in the `compendium` tab)
 
 # For Players
 - TBD
