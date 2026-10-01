@@ -1,6 +1,9 @@
 # FFG Star Wars Enhancements
 [FFG Star Wars Enhancements](https://foundryvtt.com/packages/ffg-star-wars-enhancements) was built specifically for this system and includes features such as an intro crawl creator, shop generator, and attack animations. Check out the [Wiki](https://github.com/wrycu/StarWarsFFG-Enhancements/wiki) for more info!
 
+# Genesys FFG Options Enhancer
+[Genesys FFG Options Enhancer](https://foundryvtt.com/packages/genesys-ffg-options-enhancer/) is a quality-of-life module designed especially for the Star Wars/Genesys FFG system, adding streamlined gameplay tools such as currency management, item transfer between players, talent/spell search with quick casting, GM roll requests, Spend Results handling, weapon and damage automation, Critical Injury management, custom Defense skills, a Genesys-specific Combat Carousel, Character Pilot combat controls. It is also fully compatible with the Star Wars FFG system, sharing the same underlying mechanics and extending its functionality in the same way.
+
 # Combat Utility Belt
 [Combat Utility Belt](https://foundryvtt.com/packages/combat-utility-belt/) allows you to add custom token status effects and is highly recommended. 
 
@@ -41,6 +44,3 @@ Check out the [effects page](https://github.com/StarWarsFoundryVTT/StarWarsFFG/w
 
 # Token Action HUD
 [Token Action HUD](https://foundryvtt.com/packages/token-action-hud/) adds quick links to rolling on skills, weapon attacks, and force powers for the selected token to the screen.
-
-# Genesys FFG Options Enhancer
-[Genesys FFG Options Enhancer](https://foundryvtt.com/packages/genesys-ffg-options-enhancer/) is a quality-of-life module designed for the Genesys FFG system, adding streamlined gameplay tools such as currency management, item transfer between players, talent/spell search with quick casting, GM roll requests, Spend Results handling, weapon and damage automation, Critical Injury management, custom Defense skills, a Genesys-specific Combat Carousel, Character Pilot combat controls. It is also fully compatible with the Star Wars FFG system, sharing the same underlying mechanics and extending its functionality in the same way.
