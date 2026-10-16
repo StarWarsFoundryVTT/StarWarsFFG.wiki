@@ -34,7 +34,7 @@ Now that the system is installed, you'll need to create a world. Head back to `G
 Because the content of FFG Star Wars is copyrighted, you'll need to fill content in yourself.  To assist in this, the developers have created several tools which permit you to import data from other, more commonly used tools.
 
 ## Importing OggDude data
-To import the vast majority of item data, you can use the [OggDude](https://www.swrpgcommunity.com/gm-resources/apps-dice-utilities/oggdudes-generator) dataset importer.
+To import the vast majority of item data, you can use the [OggDude](https://www.swrpgcommunity.com/player-resources/character-generators/oggdudes-generator) dataset importer.
 1. From within your world, select the Compendium tab (closed book icon)
 1. Click `OggDude Dataset Importer` at the bottom of the tab
 1. ZIP up the `Data` folder of your OggDude Character Generator (picture below)
